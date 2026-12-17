@@ -4,6 +4,7 @@ IBM Storage Sales Project Centre
 """
 
 from __future__ import annotations
+import contextlib
 import copy
 import io
 import json
@@ -39,6 +40,9 @@ from app.generators.san_rfp_generator import generate_san_rfp
 # ─────────────────────────────────────────────────────────────────────────────
 st.set_page_config(page_title="IBM Ace of Sales", page_icon="♠",
                    layout="wide", initial_sidebar_state="collapsed")
+
+from app.auth import require_login
+require_login()   # no-op lokalnie; na produkcji (ACE_REQUIRE_LOGIN=1) wymaga logowania
 
 # ─────────────────────────────────────────────────────────────────────────────
 # CSS  — IBM.com light palette  (ibm.com/products/flashsystem)
@@ -111,6 +115,14 @@ h3 { font-size: 20px !important; font-weight: 400 !important;
      color: var(--gray-100) !important; margin: 0 0 8px !important; }
 p, li { color: var(--gray-100) !important; font-size: 16px !important; line-height: 1.6 !important; }
 
+/* ── Kill browser default link underline inside nav ─────────────────────── */
+.ibm-nav a, .ibm-nav a:link, .ibm-nav a:visited, .ibm-nav a:hover, .ibm-nav a:active,
+.ibm-nav a:focus {
+  text-decoration: none !important;
+  -webkit-text-decoration: none !important;
+  text-decoration-line: none !important;
+}
+
 /* ── Top nav bar ────────────────────────────────────────────────────────── */
 .ibm-nav {
   background: var(--gray-100);
@@ -135,30 +147,55 @@ p, li { color: var(--gray-100) !important; font-size: 16px !important; line-heig
   letter-spacing: 0.01em; font-family: 'IBM Plex Sans', sans-serif;
   white-space: nowrap; padding-right: 8px;
 }
-/* "Bolt" suffix — white, same weight as IBM */
 .ibm-nav-brand span { color: #ffffff; margin-left: 6px; font-weight: 600; }
 /* separator between brand and page links */
 .ibm-nav-sep {
   width: 1px; height: 20px; background: #525252;
   margin: 0 8px; flex-shrink: 0;
 }
-.ibm-nav-links { display: flex; gap: 0; align-items: center; }
-.ibm-nav-link {
-  font-size: 14px; color: #c6c6c6; padding: 0 16px; height: 56px;
+.ibm-nav-links { display: flex; gap: 4px; align-items: center; padding: 0 4px; }
+.ibm-nav-link,
+.ibm-nav-link:link,
+.ibm-nav-link:visited {
+  font-size: 13px; font-weight: 500;
+  color: #78a9ff !important;
+  padding: 0 14px; height: 32px;
+  border-radius: 4px;
   display: flex; align-items: center; cursor: pointer;
-  font-family: 'IBM Plex Sans', sans-serif; text-decoration: none;
+  font-family: 'IBM Plex Sans', sans-serif;
+  text-decoration: none !important;
+  -webkit-text-decoration: none !important;
   white-space: nowrap;
+  border: 1px solid transparent;
+  transition: background .12s, color .12s, border-color .12s;
 }
-.ibm-nav-link:hover { background: #393939; color: #ffffff; }
-.ibm-nav-link.active { color: #ffffff; border-bottom: 2px solid var(--blue-60); }
-.ibm-nav-link-muted { color: #6f6f6f !important; font-style: italic; cursor: default; }
-.ibm-nav-link-muted:hover { background: transparent !important; color: #6f6f6f !important; }
+.ibm-nav-link:hover,
+.ibm-nav-link:focus {
+  background: #262626 !important;
+  color: #a6c8ff !important;
+  border-color: #393939 !important;
+  text-decoration: none !important;
+  outline: none;
+}
+.ibm-nav-link.active,
+.ibm-nav-link.active:link,
+.ibm-nav-link.active:visited {
+  background: #1c3260 !important;
+  color: #a6c8ff !important;
+  border-color: #4589ff !important;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+.ibm-nav-link-muted,
+.ibm-nav-link-muted:link,
+.ibm-nav-link-muted:visited { color: #525252 !important; font-style: italic; cursor: default; border-color: transparent !important; text-decoration: none !important; }
+.ibm-nav-link-muted:hover { background: transparent !important; color: #525252 !important; }
 .ibm-nav-doc-group {
-  display: flex; align-items: center; gap: 0;
-  border-left: 1px solid #393939; margin-left: 8px; padding-left: 8px;
+  display: flex; align-items: center; gap: 4px;
+  border-left: 1px solid #393939; margin-left: 8px; padding-left: 12px;
 }
 .ibm-nav-doc-label {
-  font-size: 11px; color: #8d8d8d; padding: 0 10px 0 4px;
+  font-size: 11px; color: #6f6f6f; padding: 0 6px 0 0;
   font-family: 'IBM Plex Sans', sans-serif; white-space: nowrap;
   letter-spacing: 0.02em;
 }
@@ -218,6 +255,87 @@ p, li { color: var(--gray-100) !important; font-size: 16px !important; line-heig
 .ibm-hero-step-arrow {
   font-size: 22px; color: var(--gray-30);
   padding: 0 10px; flex-shrink: 0; align-self: center;
+}
+.ibm-hero-step.todo { opacity: .55; border-top-color: var(--gray-30); }
+.ibm-hero-step.todo .ibm-hero-step-num { background: var(--gray-30); }
+.ibm-hero-step.done { border-top-color: var(--green-50); }
+.ibm-hero-step.done .ibm-hero-step-num { background: var(--green-50); }
+
+/* Compact hero variant (Sales Centre) — slim title + step bar */
+.ibm-hero.compact { padding: 20px 32px 18px; margin: 24px 0 28px; }
+.ibm-hero.compact .ibm-hero-eyebrow { font-size: 11px; margin: 0 0 2px; }
+.ibm-hero.compact h1 { font-size: 22px !important; margin: 0 0 24px !important; padding: 0 !important; }
+/* Flat stepper: numbered circles joined by a line — no boxes */
+.ibm-hero.compact .ibm-hero-steps {
+  margin-top: 0; flex-wrap: nowrap; align-items: center; justify-content: flex-start;
+}
+.ibm-hero.compact .ibm-hero-step {
+  flex: 0 0 auto; min-width: 0; max-width: none; align-items: center; gap: 10px;
+  padding: 0; background: transparent; border: none; border-radius: 0;
+}
+.ibm-hero.compact .ibm-hero-step.todo { opacity: .6; }
+.ibm-hero.compact .ibm-hero-step-num { width: 26px; height: 26px; font-size: 13px; margin-top: 0; }
+.ibm-hero.compact .ibm-hero-step-title { font-size: 13px; margin-bottom: 0; }
+.ibm-hero.compact .ibm-hero-step-sub { font-size: 11px; line-height: 1.3; }
+.ibm-hero.compact .ibm-hero-step.active .ibm-hero-step-title { color: var(--blue-60); }
+.ibm-hero.compact .ibm-hero-step-arrow {
+  flex: 1 1 24px; min-width: 24px; height: 2px; padding: 0; margin: 0 14px;
+  font-size: 0; line-height: 0; background: var(--gray-30);
+}
+.ibm-hero.compact .ibm-hero-step.done + .ibm-hero-step-arrow { background: var(--green-50); }
+@media (max-width: 900px) {
+  .ibm-hero.compact .ibm-hero-steps { flex-wrap: wrap; row-gap: 8px; }
+  .ibm-hero.compact .ibm-hero-step-arrow { display: none; }
+  .ibm-hero.compact .ibm-hero-step { margin-right: 18px; }
+}
+
+/* Wizard screens — keyed container is re-mounted on every step change → fade/slide in,
+   top-level blocks of the new screen then follow one after another (stagger). */
+[class*="st-key-wiz_screen_"] { animation: ibm-screen-in .45s cubic-bezier(.22,.8,.3,1) both; }
+@keyframes ibm-screen-in {
+  from { opacity: 0; transform: translateY(18px) scale(.995); }
+  to   { opacity: 1; transform: none; }
+}
+[class*="st-key-wiz_screen_"] > * {
+  animation: ibm-block-in .5s cubic-bezier(.22,.8,.3,1) both;
+}
+[class*="st-key-wiz_screen_"] > :nth-child(1) { animation-delay: .04s; }
+[class*="st-key-wiz_screen_"] > :nth-child(2) { animation-delay: .09s; }
+[class*="st-key-wiz_screen_"] > :nth-child(3) { animation-delay: .14s; }
+[class*="st-key-wiz_screen_"] > :nth-child(4) { animation-delay: .19s; }
+[class*="st-key-wiz_screen_"] > :nth-child(5) { animation-delay: .24s; }
+[class*="st-key-wiz_screen_"] > :nth-child(n+6) { animation-delay: .29s; }
+@keyframes ibm-block-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Step bar — the step that just became active "pops", a finished step stamps its tick */
+.ibm-hero-step { transition: opacity .3s ease, border-color .3s ease; }
+.ibm-hero-step.active { animation: ibm-step-activate .6s cubic-bezier(.22,.8,.3,1) both; }
+.ibm-hero-step.active .ibm-hero-step-num { animation: ibm-num-pulse 1.1s ease-out .15s 1 both; }
+.ibm-hero-step.done .ibm-hero-step-num { animation: ibm-num-stamp .45s cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes ibm-step-activate {
+  from { opacity: .55; transform: translateY(4px); box-shadow: 0 0 0 rgba(15,98,254,0); }
+  60%  { box-shadow: 0 6px 18px rgba(15,98,254,.18); }
+  to   { opacity: 1; transform: none; box-shadow: 0 0 0 rgba(15,98,254,0); }
+}
+@keyframes ibm-num-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(15,98,254,.45); }
+  100% { box-shadow: 0 0 0 14px rgba(15,98,254,0); }
+}
+@keyframes ibm-num-stamp {
+  from { transform: scale(.5); }
+  to   { transform: scale(1); }
+}
+
+/* Streamlit dims the old content while a rerun is running — keep it subtle so the
+   hand-over to the next screen does not flash */
+[data-stale="true"] { opacity: .85 !important; transition: opacity .15s ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="st-key-wiz_screen_"], [class*="st-key-wiz_screen_"] > *,
+  .ibm-hero-step, .ibm-hero-step-num { animation: none !important; transition: none !important; }
 }
 
 /* ── Step indicator ─────────────────────────────────────────────────────── */
@@ -894,7 +1012,7 @@ def pad(content_fn):
 # ─────────────────────────────────────────────────────────────────────────────
 # Constants — channel / people lists
 # ─────────────────────────────────────────────────────────────────────────────
-DISTRIBUTORS = ["— wybierz —", "Arrow Electronics", "Arrow ECS Baltic", "TD Synnex"]
+DISTRIBUTORS = ["— select —", "Arrow Electronics", "Arrow ECS Baltic", "TD Synnex"]
 
 # ── Sales Reps — loaded from users.xlsx (editable by admins) ─────────────────
 # File: users.xlsx in the app root directory.
@@ -934,7 +1052,7 @@ def _load_sales_reps() -> tuple[list[str], dict[str, list[str]]]:
         import pandas as _pd
         _xlsx_path = Path(__file__).parent / "users.xlsx"
         if not _xlsx_path.exists():
-            return ["— wybierz —"] + _fallback_names, _fallback_country
+            return ["— select —"] + _fallback_names, _fallback_country
         _df = _pd.read_excel(_xlsx_path, sheet_name="Sales Reps", dtype=str).fillna("")
         _df.columns = [c.strip().lower() for c in _df.columns]
         _name_col   = next((c for c in _df.columns if "name"    in c), None)
@@ -942,7 +1060,7 @@ def _load_sales_reps() -> tuple[list[str], dict[str, list[str]]]:
         _cname_col  = next((c for c in _df.columns if "country" in c and "code" not in c), None)
         _active_col = next((c for c in _df.columns if "active"  in c), None)
         if _name_col is None:
-            return ["— wybierz —"] + _fallback_names, _fallback_country
+            return ["— select —"] + _fallback_names, _fallback_country
         # Active = YES/Y/TAK/1/TRUE only — empty cell is treated as NO
         if _active_col:
             _df = _df[_df[_active_col].str.strip().str.upper().isin(["YES", "Y", "TAK", "1", "TRUE"])]
@@ -963,9 +1081,9 @@ def _load_sales_reps() -> tuple[list[str], dict[str, list[str]]]:
                     if iso:
                         isos.append(iso)
             country_map[n] = isos
-        return ["— wybierz —"] + names, country_map
+        return ["— select —"] + names, country_map
     except Exception:
-        return ["— wybierz —"] + _fallback_names, _fallback_country
+        return ["— select —"] + _fallback_names, _fallback_country
 
 
 IBM_SALES_REPS, _SALES_REP_COUNTRY = _load_sales_reps()
@@ -1034,8 +1152,8 @@ EXTENDED_VALIDITY_REASONS: list[tuple[str, str]] = [
 
 # Predefiniowane scenariusze deal-type — klucz → (label UI, opis techniczny, słowa kluczowe RFP)
 DEAL_TYPES: list[tuple[str,str,str]] = [
-    ("— wybierz —",
-     "— wybierz —",
+    ("— select —",
+     "— select —",
      ""),
     ("san_refresh",
      "Refresh of SAN infrastructure for critical workloads",
@@ -1356,6 +1474,7 @@ def _load_project(path: Path) -> None:
     if "project_data" in payload and payload["project_data"]:
         st.session_state["project_data"]   = payload["project_data"]
         st.session_state["project_loaded"] = True
+        st.session_state["wiz_step"]       = 3
 
 def _list_saved_projects():
     return sorted(PROJECTS_DIR.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
@@ -1368,6 +1487,8 @@ _SESSION_DEFAULTS: dict = {
     "nav_page": "sales",             # "sales" | "bj"
     "product_line": "flashsystem",   # "flashsystem" | "scale" | "fusion" | "power"
     "project_loaded": False, "project_data": {},
+    "wiz_step": 1,                   # 1 = choose config · 2 = review + StorM · 3 = project details + generate
+    "src_csv_bytes": None,           # e-config CSV the project was parsed from (for attaching StorM later)
     "client_name": "", "seller_name": "",
     "deal_type": DEAL_TYPES[0][0],   # key string e.g. "new_database"
     "due_date": date.today() + timedelta(days=30),
@@ -1413,9 +1534,9 @@ def _reset_session() -> None:
         "sel_deal_type",   # selectbox widget key — must be cleared so index picks up new deal_type
     ]:
         st.session_state.pop(_shadow, None)
-    # Clear all bg-variant index keys
+    # Clear all bg-variant index keys and guided-configurator widget state
     for k in list(st.session_state.keys()):
-        if k.startswith("_bg_variant_idx_"):
+        if k.startswith(("_bg_variant_idx_", "preset_", "wiz_storm_")):
             del st.session_state[k]
 
 # Apply defaults on first load
@@ -1435,6 +1556,7 @@ if _qp_pl in ("flashsystem", "scale", "power"):
     if st.session_state.get("product_line") != _qp_pl:
         st.session_state["product_line"]   = _qp_pl
         st.session_state["project_loaded"] = False
+        st.session_state["wiz_step"]       = 1
         st.session_state["project_data"]   = {}
         st.session_state["exec_bytes"]     = None
         st.session_state["rfp_bytes"]      = None
@@ -1841,37 +1963,42 @@ loaded = st.session_state["project_loaded"]
 step1_done = loaded
 step2_done = loaded and bool(st.session_state["client_name"])
 step3_done = bool(st.session_state["exec_bytes"])
+if not loaded:
+    st.session_state["wiz_step"] = 1
+wiz_step = st.session_state["wiz_step"]
 
 def step_cls(done, active):
     if done:   return "done"
     if active: return "active"
     return ""
 
-st.markdown("""
-<div class="ibm-hero">
-  <div class="ibm-hero-eyebrow">IBM Storage · Sales Automation</div>
+def _hero_cls(n: int) -> str:
+    return "done" if wiz_step > n else ("active" if wiz_step == n else "todo")
+
+st.markdown(f"""
+<div class="ibm-hero compact">
   <h1 class="ibm-hero">IBM Ace of Sales — Project Center</h1>
   <div class="ibm-hero-steps">
-    <div class="ibm-hero-step">
-      <span class="ibm-hero-step-num">1</span>
+    <div class="ibm-hero-step {_hero_cls(1)}">
+      <span class="ibm-hero-step-num">{"✓" if wiz_step > 1 else "1"}</span>
       <div>
-        <div class="ibm-hero-step-title">Upload e-config CSV & StorM report</div>
-        <div class="ibm-hero-step-sub">FlashSystem · SAN b-type · Storage Scale<br>+ StorM Capacity &amp; Performance Report</div>
+        <div class="ibm-hero-step-title">Choose configuration</div>
+        <div class="ibm-hero-step-sub">Ready-made config or e-config CSV</div>
       </div>
     </div>
     <div class="ibm-hero-step-arrow">→</div>
-    <div class="ibm-hero-step">
-      <span class="ibm-hero-step-num">2</span>
+    <div class="ibm-hero-step {_hero_cls(2)}">
+      <span class="ibm-hero-step-num">{"✓" if wiz_step > 2 else "2"}</span>
       <div>
-        <div class="ibm-hero-step-title">Add Project Details</div>
-        <div class="ibm-hero-step-sub">Client · deal type · discount</div>
+        <div class="ibm-hero-step-title">Review &amp; StorM reports</div>
+        <div class="ibm-hero-step-sub">Summary + optional StorM reports</div>
       </div>
     </div>
     <div class="ibm-hero-step-arrow">→</div>
-    <div class="ibm-hero-step">
+    <div class="ibm-hero-step {_hero_cls(3)}">
       <span class="ibm-hero-step-num">3</span>
       <div>
-        <div class="ibm-hero-step-title">Generate Documents</div>
+        <div class="ibm-hero-step-title">Generate documents</div>
         <div class="ibm-hero-step-sub">Exec Summary · RFP/RFI · Special Bid</div>
       </div>
     </div>
@@ -1879,9 +2006,15 @@ st.markdown("""
 </div>
 """, unsafe_allow_html=True)
 
+if st.session_state.pop("wiz_scroll", False):
+    import streamlit.components.v1 as _components
+    _components.html(
+        "<script>const m=window.parent.document.querySelector('[data-testid=\"stMain\"]');"
+        "if(m){m.scrollTo({top:0,behavior:'smooth'});}</script>", height=0)
+
 _, main, _ = st.columns([0.04, 0.92, 0.04])
 
-with main:
+with main, st.container(key=f"wiz_screen_{wiz_step}"):
 
     # =========================================================================
     # PRODUCT LINE SELECTOR
@@ -1890,7 +2023,7 @@ with main:
         "flashsystem": (
             "⚡", "FlashSystem + SAN",
             "All-NVMe block storage + SAN b-type switches",
-            "FS5000 · FS5600 · FS7600 · FS9600 · FSc200<br>SAN24B-7 · SAN64B-7 · SAN128B-7",
+            "FS5600 · FS7600 · FS9600 · FSc200 · SAN",
         ),
         "scale": (
             "🗂️", "Storage Scale",
@@ -1915,21 +2048,32 @@ with main:
 .pl-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 6px;
 }
 .pl-card {
-    border: 2px solid var(--gray-20);
+    border: 1px solid var(--gray-20);
     border-top: 3px solid var(--gray-20);
     border-radius: 4px;
-    padding: 18px 16px 16px;
+    padding: 8px 12px;
     cursor: pointer;
     background: var(--white);
     transition: border-color .15s, background .15s, box-shadow .15s;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    min-height: 110px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 10px;
+    row-gap: 0;
+    align-items: center;
+}
+.pl-card .pl-icon { grid-row: 1 / span 2; }
+.pl-card .pl-desc { display: none; }
+.pl-card .pl-models, .pl-card .pl-soon-badge { grid-column: 2; }
+.pl-line-label {
+    display: inline-block;
+    font-size: 12px; font-weight: 600; color: var(--blue-60);
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: #edf5ff; border-left: 3px solid var(--blue-60);
+    padding: 3px 10px; margin: 0 0 6px;
 }
 .pl-card:hover {
     border-color: var(--blue-60);
@@ -1946,7 +2090,7 @@ with main:
     pointer-events: none;
 }
 .pl-card .pl-icon {
-    font-size: 24px;
+    font-size: 20px;
     line-height: 1;
 }
 .pl-card .pl-name {
@@ -1963,15 +2107,11 @@ with main:
     line-height: 1.4;
 }
 .pl-card .pl-models {
-    font-size: 11px;
+    font-size: 10px;
     color: var(--gray-50);
     font-family: 'IBM Plex Mono', monospace;
-    line-height: 1.5;
-    margin-top: auto;
-    padding-top: 6px;
-    border-top: 1px solid var(--gray-20);
+    line-height: 1.3;
 }
-.pl-card.active .pl-models { border-color: #c7d9ff; }
 .pl-card .pl-soon-badge {
     display: inline-block;
     font-size: 10px;
@@ -1980,9 +2120,8 @@ with main:
     letter-spacing: .06em;
     background: var(--gray-20);
     color: var(--gray-70);
-    padding: 2px 7px;
+    padding: 1px 6px;
     border-radius: 2px;
-    margin-top: auto;
 }
 /* pl-card as link — reset browser default anchor styles */
 a.pl-card {
@@ -1993,669 +2132,721 @@ a.pl-card:hover { color: inherit !important; }
 </style>
 """, unsafe_allow_html=True)
 
-    _pl_cur = st.session_state["product_line"]
+    if wiz_step > 1:
+        # Steps 2–3: product-line cards are hidden — only a small label of the active line
+        _pl_ic, _pl_nm = _LINE_OPTIONS.get(
+            st.session_state["product_line"], ("", st.session_state["product_line"]))[:2]
+        st.markdown(f'<div class="pl-line-label">{_pl_ic} {_pl_nm} configuration</div>',
+                    unsafe_allow_html=True)
 
-    # ── HTML card grid — clickable via ?pl= links handled at top of script ────
-    _cards_html = '<div class="pl-grid">'
-    for _pl_key, (_pl_icon, _pl_name, _pl_desc, _pl_models) in _LINE_OPTIONS.items():
-        _active = "active" if _pl_cur == _pl_key else ""
-        _coming = _pl_key in ("fusion",)
-        _soon   = "soon" if _coming else ""
-        _bottom = (
-            f'<div class="pl-soon-badge">Coming soon</div>'
-            if _coming else
-            f'<div class="pl-models">{_pl_models}</div>'
-        )
-        _inner = (
-            f'<div class="pl-icon">{_pl_icon}</div>'
-            f'<div class="pl-name">{_pl_name}</div>'
-            f'<div class="pl-desc">{_pl_desc}</div>'
-            f'{_bottom}'
-        )
-        if _coming:
-            _cards_html += f'<div class="pl-card {_soon}">{_inner}</div>'
-        else:
-            # target="_self" ensures navigation within the same iframe/tab
-            _cards_html += (
-                f'<a class="pl-card {_active}" href="?pl={_pl_key}" target="_self">'
-                f'{_inner}</a>'
+    def _render_line_cards() -> None:
+        _pl_cur = st.session_state["product_line"]
+
+        # ── HTML card grid — clickable via ?pl= links handled at top of script ────
+        _cards_html = '<div class="pl-grid">'
+        for _pl_key, (_pl_icon, _pl_name, _pl_desc, _pl_models) in _LINE_OPTIONS.items():
+            _active = "active" if _pl_cur == _pl_key else ""
+            _coming = _pl_key in ("fusion",)
+            _soon   = "soon" if _coming else ""
+            _bottom = (
+                f'<div class="pl-soon-badge">Coming soon</div>'
+                if _coming else
+                f'<div class="pl-models">{_pl_models}</div>'
             )
-    _cards_html += '</div>'
-    st.markdown(_cards_html, unsafe_allow_html=True)
-
-    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-
-    # =========================================================================
-    # STEP 1 — Upload & Parse
-    # =========================================================================
-    section("Step 1 — Upload Configuration Files")
-
-    _is_scale = (st.session_state["product_line"] == "scale")
-    _is_power = (st.session_state["product_line"] == "power")
-    _badge_wrap = (
-        "margin-bottom:-8px !important;"
-        "padding-bottom:0 !important;"
-    )
-
-    # Helper: build badge HTML — green when file uploaded
-    def _upload_badge(step_label: str, badge_text: str, base_cls: str, file_obj,
-                      sub: str = "") -> str:
-        done      = file_obj is not None
-        num_cls   = "upload-step-num uploaded" if done else "upload-step-num"
-        badge_cls = "upload-step-badge uploaded" if done else f"upload-step-badge {base_cls}"
-        icon      = "✅" if done else ("📄" if "CSV" in badge_text else "📊")
-        sub_html  = f'<div class="upload-step-badge-sub">{sub}</div>' if sub else ""
-        return (
-            f'<div class="upload-step-wrap">'
-            f'<div class="{num_cls}">{step_label}</div>'
-            f'<div class="{badge_cls}">'
-            f'  <div class="upload-step-badge-icon">{icon}</div>'
-            f'  <div class="upload-step-badge-body">'
-            f'    <div class="upload-step-badge-title">{badge_text}</div>'
-            f'    {sub_html}'
-            f'  </div>'
-            f'</div>'
-            f'</div>'
-        )
-
-    if _is_power:
-        # Power: 1 file only — CSV required, no XLSX needed
-        u1, = st.columns([1])
-        with u1:
-            csv_file = st.file_uploader(
-                "Upload Power e-config CSV",
-                type=["csv"], key="power_csv_upload",
-                help="IBM e-config Cloud (ECMPWR) → Export CSV for Power L1124/E1150/E1180",
-                label_visibility="collapsed",
+            _inner = (
+                f'<div class="pl-icon">{_pl_icon}</div>'
+                f'<div class="pl-name">{_pl_name}</div>'
+                f'<div class="pl-desc">{_pl_desc}</div>'
+                f'{_bottom}'
             )
-            st.markdown(
-                _upload_badge("Required", "Power e-config CSV",
-                              "required", csv_file,
-                              sub="IBM e-config Cloud (ECMPWR) → Export CSV"),
-                unsafe_allow_html=True,
-            )
-        capacity_file = None
-        perf_file     = None
-    elif _is_scale:
-        # Scale: 2 files — CSV + combined Capacity & Performance XLSX
-        u1, u2 = st.columns([1, 1], gap="large")
-        with u1:
-            csv_file = st.file_uploader(
-                "Upload e-config CSV",
-                type=["csv"], key="scale_csv_upload",
-                help="IBM e-config Cloud → Export CSV (multi-system ESS file)",
-                label_visibility="collapsed",
-            )
-            st.markdown(
-                _upload_badge("Step 1 of 2 · Required", "e-config CSV",
-                              "required", csv_file,
-                              sub="IBM e-config Cloud → Export CSV"),
-                unsafe_allow_html=True,
-            )
-        with u2:
-            capacity_file = st.file_uploader(
-                "StorM Capacity & Performance Report",
-                type=["xlsx"], key="scale_capacity_upload",
-                help="ESS Storage Modeller combined Capacity & Performance report",
-                label_visibility="collapsed",
-            )
-            st.markdown(
-                _upload_badge("Step 2 of 2 · Required", "StorM Capacity &amp; Performance Report",
-                              "required", capacity_file,
-                              sub="Storage Modeller → Export XLSX (combined report)"),
-                unsafe_allow_html=True,
-            )
-        perf_file = None  # included in capacity XLSX for Scale
-    else:
-        # FlashSystem: CSV required + 2 optional XLSX
-        u1, u2, u3 = st.columns([1, 1, 1], gap="large")
-        with u1:
-            csv_file = st.file_uploader(
-                "Upload e-config CSV",
-                type=["csv"], key="fs_csv_upload",
-                help="IBM e-config Cloud → Export CSV",
-                label_visibility="collapsed",
-            )
-            st.markdown(
-                _upload_badge("Required", "e-config CSV",
-                              "required", csv_file,
-                              sub="IBM e-config Cloud → Export CSV"),
-                unsafe_allow_html=True,
-            )
-        with u2:
-            capacity_file = st.file_uploader(
-                "StorM Capacity Report",
-                type=["xlsx"], key="fs_capacity_upload",
-                help="Adds exact usable capacity, RAID type, cache. Not required for Special Bid.",
-                label_visibility="collapsed",
-            )
-            st.markdown(
-                _upload_badge("Optional", "StorM Capacity Report",
-                              "optional", capacity_file,
-                              sub="Storage Modeller → Capacity report XLSX"),
-                unsafe_allow_html=True,
-            )
-        with u3:
-            perf_file = st.file_uploader(
-                "StorM Performance Report",
-                type=["xlsx"], key="fs_perf_upload",
-                help="Adds IOPS/latency data for Exec Summary and RFP. Not required for Special Bid.",
-                label_visibility="collapsed",
-            )
-            st.markdown(
-                _upload_badge("Optional", "StorM Performance Report",
-                              "optional", perf_file,
-                              sub="Storage Modeller → Performance report XLSX"),
-                unsafe_allow_html=True,
-            )
+            if _coming:
+                _cards_html += f'<div class="pl-card {_soon}">{_inner}</div>'
+            else:
+                # target="_self" ensures navigation within the same iframe/tab
+                _cards_html += (
+                    f'<a class="pl-card {_active}" href="?pl={_pl_key}" target="_self">'
+                    f'{_inner}</a>'
+                )
+        _cards_html += '</div>'
+        st.markdown(_cards_html, unsafe_allow_html=True)
 
-    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+    if wiz_step == 1:
+        # FlashSystem: the product line is the first item of the guided stepper (left rail).
+        # Scale / Power: cards stay on top, followed by the file upload.
+        if st.session_state["product_line"] != "flashsystem":
+            _render_line_cards()
+            st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
-    # ── Performance report selector (FlashSystem only, when perf file has >1 report) ──
-    _perf_report_index = 0
-    if not _is_scale and not _is_power and perf_file is not None:
-        _perf_buf_scan = io.BytesIO(perf_file.read())
-        _perf_reports  = scan_performance_reports(_perf_buf_scan)
-        if len(_perf_reports) > 1:
-            # Cache report list in session to avoid re-scanning on every rerun
-            _scan_key = f"_perf_reports_{perf_file.name}"
-            if _scan_key not in st.session_state:
-                st.session_state[_scan_key] = _perf_reports
-            _cached_reports = st.session_state[_scan_key]
+        # =========================================================================
+        # STEP 1 — Upload & Parse
+        # =========================================================================
+        section("Step 1 — Choose Configuration" if st.session_state["product_line"] == "flashsystem"
+                else "Step 1 — Upload Configuration Files")
 
-            st.markdown(
-                notif("info",
-                      f"📊 Performance file contains <b>{len(_cached_reports)} reports</b> "
-                      f"for different configurations. Select the one that matches your e-config:"),
-                unsafe_allow_html=True,
-            )
-            _perf_labels = [r["label"] for r in _cached_reports]
-            _perf_sel_key = f"_perf_report_sel_{perf_file.name}"
-            _perf_sel_lbl = st.selectbox(
-                "Performance report to use",
-                options=_perf_labels,
-                key=_perf_sel_key,
-                help="Choose the report that matches the model and capacity of your e-config CSV",
-            )
-            _perf_report_index = _perf_labels.index(_perf_sel_lbl)
-            # Show selected report details
-            _sel_r = _cached_reports[_perf_report_index]
-            st.markdown(
-                f'<div style="font-size:11px;color:var(--gray-70);margin:2px 0 6px;'
-                f'border-left:3px solid var(--blue-60);padding:4px 8px;background:#f0f5ff;">'
-                f'<b>Selected:</b> {_sel_r["title"]}</div>',
-                unsafe_allow_html=True,
-            )
-        elif len(_perf_reports) == 1:
-            _perf_report_index = 0
-        # Rewind the file for actual parsing later
-        _perf_buf_scan.seek(0)
-        perf_file = _perf_buf_scan   # replace with buffered version
-
-    # CSV-only mode notice
-    _csv_only_mode = (csv_file is not None and capacity_file is None and not _is_scale and not _is_power)
-    if _csv_only_mode:
-        st.markdown(
-            notif("info",
-                  "⚡ <b>CSV-only mode</b> — capacity will be estimated from drive configuration. "
-                  "Sufficient for <b>Special Bid</b> generation. "
-                  "Add Storage Modeller XLSX for Exec Summary and RFP (exact capacity + performance data)."),
-            unsafe_allow_html=True,
-        )
-
-    pc1, pc2, pc3 = st.columns([1, 2, 1])
-    with pc2:
-        parse_clicked = st.button(
-            "Parse Files →", type="primary", use_container_width=True,
-            disabled=(csv_file is None),
-        )
-
-    if parse_clicked:
-        # Reset all project-specific state before loading new config
-        _reset_session()
-        with st.spinner("Parsing configuration files…"):
-            try:
-                _csv_buf  = io.BytesIO(csv_file.read())   # type: ignore[union-attr]
-                if st.session_state["product_line"] == "power":
-                    # Power path — CSV only, no XLSX needed
-                    project = parse_power_project(_csv_buf)
-                    # Auto deal type for Power
-                    def _set_deal_type(key: str) -> None:
-                        label = next((d[1] for d in DEAL_TYPES if d[0] == key), key)
-                        st.session_state["deal_type"]     = key
-                        st.session_state["sel_deal_type"] = label
-                    _set_deal_type("power_sap_hana")
-                elif st.session_state["product_line"] == "scale":
-                    if capacity_file is None:
-                        st.error("StorM Capacity & Performance Report (XLSX) is required for Storage Scale.")
-                        st.stop()
-                    _cap_buf  = io.BytesIO(capacity_file.read())
-                    _perf_buf = io.BytesIO(perf_file.read()) if perf_file else None
-                    project = parse_scale_project(
-                        _csv_buf, _cap_buf,
-                        performance_xlsx_source=_perf_buf,
-                    )
-                    # Auto deal type for Scale — sync selectbox widget key too
-                    _scale_dt_label = next((d[1] for d in DEAL_TYPES if d[0] == "ai_gpu"), "ai_gpu")
-                    st.session_state["deal_type"]     = "ai_gpu"
-                    st.session_state["sel_deal_type"] = _scale_dt_label
-                else:
-                    # FlashSystem + SAN path
-                    # Always try to parse SAN switches from the CSV
-                    _csv_buf.seek(0)
-                    _san_switches = parse_san_csv(_csv_buf)
-                    _csv_buf.seek(0)
-
-                    if capacity_file is not None:
-                        _cap_buf  = io.BytesIO(capacity_file.read())
-                        if perf_file is not None:
-                            if isinstance(perf_file, io.BytesIO):
-                                perf_file.seek(0)
-                            _perf_buf = io.BytesIO(perf_file.read())
-                        else:
-                            _perf_buf = None
-                        project = parse_project(
-                            _csv_buf, _cap_buf,
-                            performance_xlsx_source=_perf_buf,
-                            perf_report_index=_perf_report_index,
-                        )
-                    else:
-                        # CSV-only path — no XLSX available
-                        project = parse_project_csv_only(_csv_buf)
-
-                    # Attach SAN switch data (may be empty list if no switches)
-                    project["san_switches"] = _san_switches
-
-                    # ── Auto-set deal type based on what was loaded ─────────────────
-                    _only_san = bool(_san_switches) and not bool(project.get("model_code", ""))
-                    def _set_deal_type(key: str) -> None:
-                        """Set both the state key and the selectbox widget key."""
-                        label = next((d[1] for d in DEAL_TYPES if d[0] == key), key)
-                        st.session_state["deal_type"]    = key
-                        st.session_state["sel_deal_type"] = label  # drives selectbox
-                    if _only_san:
-                        _set_deal_type("san_refresh")
-                    else:
-                        _set_deal_type("vmware_cloud")
-
-                    # ── Auto-set num_systems from SAN switch qty ────────────────────
-                    # For SAN-only: num_systems = total qty of all switches
-                    # For FS+SAN: keep num_systems = 1 (FS-based)
-                    if _only_san and _san_switches:
-                        _total_sw_qty = sum(sw.get("qty", 1) for sw in _san_switches)
-                        if _total_sw_qty > 1:
-                            st.session_state["num_systems"] = _total_sw_qty
-                            st.session_state["num_systems_input"] = _total_sw_qty
-
-                st.session_state["project_data"]   = project
-                st.session_state["project_loaded"] = True
+        _is_scale = (st.session_state["product_line"] == "scale")
+        _is_power = (st.session_state["product_line"] == "power")
+        if loaded:
+            st.markdown(notif("info", "A configuration is already loaded — continue with it or choose another one below."),
+                        unsafe_allow_html=True)
+            if st.button("Continue with loaded configuration →", key="wiz_continue_1"):
+                st.session_state["wiz_step"]   = 2
+                st.session_state["wiz_scroll"] = True
                 st.rerun()
-            except Exception as e:
-                st.error(f"Parse error: {e}")
-                st.exception(e)
 
-    # show file-status hints
-    if not csv_file:
-        st.markdown(notif("info", "Upload your <b>e-config CSV</b> to begin."), unsafe_allow_html=True)
-    elif not capacity_file and not _is_scale and not _is_power and not loaded:
-        st.markdown(
-            notif("info",
-                  "CSV uploaded. Click <b>Parse Files</b> to continue with CSV-only mode "
-                  "(Special Bid), or also upload Storage Modeller XLSX for full mode."),
-            unsafe_allow_html=True,
-        )
-    elif _is_power and csv_file and not loaded:
-        st.markdown(notif("info", "Power e-config CSV uploaded — click <b>Parse Files</b>."), unsafe_allow_html=True)
-    elif not loaded:
-        st.markdown(notif("info", "Files ready — click <b>Parse Files</b>."), unsafe_allow_html=True)
-    else:
-        _csv_only_flag = st.session_state.get("project_data", {}).get("_csv_only", False)
-        _parsed_note = (
-            "Parsed in <b>CSV-only mode</b> — capacity estimated from drives. "
-            "Exec Summary and RFP require Storage Modeller XLSX."
-            if _csv_only_flag else "Files parsed successfully. Continue below."
-        )
-        st.markdown(notif("ok" if not _csv_only_flag else "info", _parsed_note), unsafe_allow_html=True)
+        # ── Guided configurator (ready-made FlashSystem configs) — alternative to CSV upload ──
+        if not _is_scale and not _is_power:
+            from app.presets.wizard import render_wizard
+            _preset_project = render_wizard(notif, section, line_picker=_render_line_cards,
+                                            line_label=_LINE_OPTIONS["flashsystem"][1])
+            if _preset_project is not None:
+                _reset_session()
+                _dt_label = next((d[1] for d in DEAL_TYPES if d[0] == "vmware_cloud"), "vmware_cloud")
+                st.session_state["deal_type"]     = "vmware_cloud"
+                st.session_state["sel_deal_type"] = _dt_label
+                st.session_state["project_data"]   = _preset_project
+                st.session_state["project_loaded"] = True
+                st.session_state["wiz_step"]       = 2
+                st.session_state["wiz_scroll"]     = True
+                st.rerun()
+        # Optional for FlashSystem (the guided configurator is the main path);
+        # required for Scale / Power, where it is shown directly.
+        _upload_ctx = (contextlib.nullcontext() if (_is_scale or _is_power)
+                       else st.expander("Or upload an e-config CSV  ·  OPTIONAL", expanded=False))
+        with _upload_ctx:
+            _badge_wrap = (
+                "margin-bottom:-8px !important;"
+                "padding-bottom:0 !important;"
+            )
+
+            # Helper: build badge HTML — green when file uploaded
+            def _upload_badge(step_label: str, badge_text: str, base_cls: str, file_obj,
+                              sub: str = "") -> str:
+                done      = file_obj is not None
+                num_cls   = "upload-step-num uploaded" if done else "upload-step-num"
+                badge_cls = "upload-step-badge uploaded" if done else f"upload-step-badge {base_cls}"
+                icon      = "✅" if done else ("📄" if "CSV" in badge_text else "📊")
+                sub_html  = f'<div class="upload-step-badge-sub">{sub}</div>' if sub else ""
+                return (
+                    f'<div class="upload-step-wrap">'
+                    f'<div class="{num_cls}">{step_label}</div>'
+                    f'<div class="{badge_cls}">'
+                    f'  <div class="upload-step-badge-icon">{icon}</div>'
+                    f'  <div class="upload-step-badge-body">'
+                    f'    <div class="upload-step-badge-title">{badge_text}</div>'
+                    f'    {sub_html}'
+                    f'  </div>'
+                    f'</div>'
+                    f'</div>'
+                )
+
+            if _is_power:
+                # Power: 1 file only — CSV required, no XLSX needed
+                u1, = st.columns([1])
+                with u1:
+                    csv_file = st.file_uploader(
+                        "Upload Power e-config CSV",
+                        type=["csv"], key="power_csv_upload",
+                        help="IBM e-config Cloud (ECMPWR) → Export CSV for Power L1124/E1150/E1180",
+                        label_visibility="collapsed",
+                    )
+                    st.markdown(
+                        _upload_badge("Required", "Power e-config CSV",
+                                      "required", csv_file,
+                                      sub="IBM e-config Cloud (ECMPWR) → Export CSV"),
+                        unsafe_allow_html=True,
+                    )
+                capacity_file = None
+                perf_file     = None
+            elif _is_scale:
+                # Scale: 2 files — CSV + combined Capacity & Performance XLSX
+                u1, u2 = st.columns([1, 1], gap="large")
+                with u1:
+                    csv_file = st.file_uploader(
+                        "Upload e-config CSV",
+                        type=["csv"], key="scale_csv_upload",
+                        help="IBM e-config Cloud → Export CSV (multi-system ESS file)",
+                        label_visibility="collapsed",
+                    )
+                    st.markdown(
+                        _upload_badge("Step 1 of 2 · Required", "e-config CSV",
+                                      "required", csv_file,
+                                      sub="IBM e-config Cloud → Export CSV"),
+                        unsafe_allow_html=True,
+                    )
+                with u2:
+                    capacity_file = st.file_uploader(
+                        "StorM Capacity & Performance Report",
+                        type=["xlsx"], key="scale_capacity_upload",
+                        help="ESS Storage Modeller combined Capacity & Performance report",
+                        label_visibility="collapsed",
+                    )
+                    st.markdown(
+                        _upload_badge("Step 2 of 2 · Required", "StorM Capacity &amp; Performance Report",
+                                      "required", capacity_file,
+                                      sub="Storage Modeller → Export XLSX (combined report)"),
+                        unsafe_allow_html=True,
+                    )
+                perf_file = None  # included in capacity XLSX for Scale
+            else:
+                # FlashSystem: CSV required + 2 optional XLSX
+                u1, u2, u3 = st.columns([1, 1, 1], gap="large")
+                with u1:
+                    csv_file = st.file_uploader(
+                        "Upload e-config CSV",
+                        type=["csv"], key="fs_csv_upload",
+                        help="IBM e-config Cloud → Export CSV",
+                        label_visibility="collapsed",
+                    )
+                    st.markdown(
+                        _upload_badge("Required", "e-config CSV",
+                                      "required", csv_file,
+                                      sub="IBM e-config Cloud → Export CSV"),
+                        unsafe_allow_html=True,
+                    )
+                with u2:
+                    capacity_file = st.file_uploader(
+                        "StorM Capacity Report",
+                        type=["xlsx"], key="fs_capacity_upload",
+                        help="Adds exact usable capacity, RAID type, cache. Not required for Special Bid.",
+                        label_visibility="collapsed",
+                    )
+                    st.markdown(
+                        _upload_badge("Optional", "StorM Capacity Report",
+                                      "optional", capacity_file,
+                                      sub="Storage Modeller → Capacity report XLSX"),
+                        unsafe_allow_html=True,
+                    )
+                with u3:
+                    perf_file = st.file_uploader(
+                        "StorM Performance Report",
+                        type=["xlsx"], key="fs_perf_upload",
+                        help="Adds IOPS/latency data for Exec Summary and RFP. Not required for Special Bid.",
+                        label_visibility="collapsed",
+                    )
+                    st.markdown(
+                        _upload_badge("Optional", "StorM Performance Report",
+                                      "optional", perf_file,
+                                      sub="Storage Modeller → Performance report XLSX"),
+                        unsafe_allow_html=True,
+                    )
+
+            st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+
+            # ── Performance report selector (FlashSystem only, when perf file has >1 report) ──
+            _perf_report_index = 0
+            if not _is_scale and not _is_power and perf_file is not None:
+                _perf_buf_scan = io.BytesIO(perf_file.read())
+                _perf_reports  = scan_performance_reports(_perf_buf_scan)
+                if len(_perf_reports) > 1:
+                    # Cache report list in session to avoid re-scanning on every rerun
+                    _scan_key = f"_perf_reports_{perf_file.name}"
+                    if _scan_key not in st.session_state:
+                        st.session_state[_scan_key] = _perf_reports
+                    _cached_reports = st.session_state[_scan_key]
+
+                    st.markdown(
+                        notif("info",
+                              f"📊 Performance file contains <b>{len(_cached_reports)} reports</b> "
+                              f"for different configurations. Select the one that matches your e-config:"),
+                        unsafe_allow_html=True,
+                    )
+                    _perf_labels = [r["label"] for r in _cached_reports]
+                    _perf_sel_key = f"_perf_report_sel_{perf_file.name}"
+                    _perf_sel_lbl = st.selectbox(
+                        "Performance report to use",
+                        options=_perf_labels,
+                        key=_perf_sel_key,
+                        help="Choose the report that matches the model and capacity of your e-config CSV",
+                    )
+                    _perf_report_index = _perf_labels.index(_perf_sel_lbl)
+                    # Show selected report details
+                    _sel_r = _cached_reports[_perf_report_index]
+                    st.markdown(
+                        f'<div style="font-size:11px;color:var(--gray-70);margin:2px 0 6px;'
+                        f'border-left:3px solid var(--blue-60);padding:4px 8px;background:#f0f5ff;">'
+                        f'<b>Selected:</b> {_sel_r["title"]}</div>',
+                        unsafe_allow_html=True,
+                    )
+                elif len(_perf_reports) == 1:
+                    _perf_report_index = 0
+                # Rewind the file for actual parsing later
+                _perf_buf_scan.seek(0)
+                perf_file = _perf_buf_scan   # replace with buffered version
+
+            # CSV-only mode notice
+            _csv_only_mode = (csv_file is not None and capacity_file is None and not _is_scale and not _is_power)
+            if _csv_only_mode:
+                st.markdown(
+                    notif("info",
+                          "⚡ <b>CSV-only mode</b> — capacity will be estimated from drive configuration. "
+                          "Sufficient for <b>Special Bid</b> generation. "
+                          "Add Storage Modeller XLSX for Exec Summary and RFP (exact capacity + performance data)."),
+                    unsafe_allow_html=True,
+                )
+
+            pc1, pc2, pc3 = st.columns([1, 2, 1])
+            with pc2:
+                parse_clicked = st.button(
+                    "Parse Files →", type="primary", use_container_width=True,
+                    disabled=(csv_file is None),
+                )
+
+            if parse_clicked:
+                # Reset all project-specific state before loading new config
+                _reset_session()
+                with st.spinner("Parsing configuration files…"):
+                    try:
+                        _csv_buf  = io.BytesIO(csv_file.read())   # type: ignore[union-attr]
+                        if st.session_state["product_line"] == "power":
+                            # Power path — CSV only, no XLSX needed
+                            project = parse_power_project(_csv_buf)
+                            # Auto deal type for Power
+                            def _set_deal_type(key: str) -> None:
+                                label = next((d[1] for d in DEAL_TYPES if d[0] == key), key)
+                                st.session_state["deal_type"]     = key
+                                st.session_state["sel_deal_type"] = label
+                            _set_deal_type("power_sap_hana")
+                        elif st.session_state["product_line"] == "scale":
+                            if capacity_file is None:
+                                st.error("StorM Capacity & Performance Report (XLSX) is required for Storage Scale.")
+                                st.stop()
+                            _cap_buf  = io.BytesIO(capacity_file.read())
+                            _perf_buf = io.BytesIO(perf_file.read()) if perf_file else None
+                            project = parse_scale_project(
+                                _csv_buf, _cap_buf,
+                                performance_xlsx_source=_perf_buf,
+                            )
+                            # Auto deal type for Scale — sync selectbox widget key too
+                            _scale_dt_label = next((d[1] for d in DEAL_TYPES if d[0] == "ai_gpu"), "ai_gpu")
+                            st.session_state["deal_type"]     = "ai_gpu"
+                            st.session_state["sel_deal_type"] = _scale_dt_label
+                        else:
+                            # FlashSystem + SAN path
+                            # Always try to parse SAN switches from the CSV
+                            _csv_buf.seek(0)
+                            _san_switches = parse_san_csv(_csv_buf)
+                            _csv_buf.seek(0)
+
+                            if capacity_file is not None:
+                                _cap_buf  = io.BytesIO(capacity_file.read())
+                                if perf_file is not None:
+                                    if isinstance(perf_file, io.BytesIO):
+                                        perf_file.seek(0)
+                                    _perf_buf = io.BytesIO(perf_file.read())
+                                else:
+                                    _perf_buf = None
+                                project = parse_project(
+                                    _csv_buf, _cap_buf,
+                                    performance_xlsx_source=_perf_buf,
+                                    perf_report_index=_perf_report_index,
+                                )
+                            else:
+                                # CSV-only path — no XLSX available
+                                project = parse_project_csv_only(_csv_buf)
+
+                            # Attach SAN switch data (may be empty list if no switches)
+                            project["san_switches"] = _san_switches
+
+                            # ── Auto-set deal type based on what was loaded ─────────────────
+                            _only_san = bool(_san_switches) and not bool(project.get("model_code", ""))
+                            def _set_deal_type(key: str) -> None:
+                                """Set both the state key and the selectbox widget key."""
+                                label = next((d[1] for d in DEAL_TYPES if d[0] == key), key)
+                                st.session_state["deal_type"]    = key
+                                st.session_state["sel_deal_type"] = label  # drives selectbox
+                            if _only_san:
+                                _set_deal_type("san_refresh")
+                            else:
+                                _set_deal_type("vmware_cloud")
+
+                            # ── Auto-set num_systems from SAN switch qty ────────────────────
+                            # For SAN-only: num_systems = total qty of all switches
+                            # For FS+SAN: keep num_systems = 1 (FS-based)
+                            if _only_san and _san_switches:
+                                _total_sw_qty = sum(sw.get("qty", 1) for sw in _san_switches)
+                                if _total_sw_qty > 1:
+                                    st.session_state["num_systems"] = _total_sw_qty
+                                    st.session_state["num_systems_input"] = _total_sw_qty
+
+                        st.session_state["project_data"]   = project
+                        st.session_state["project_loaded"] = True
+                        st.session_state["src_csv_bytes"]  = _csv_buf.getvalue()
+                        st.session_state["wiz_step"]       = 2
+                        st.session_state["wiz_scroll"]     = True
+                        st.rerun()
+                    except Exception as e:
+                        st.error(f"Parse error: {e}")
+                        st.exception(e)
+
+            # show file-status hints
+            if not csv_file:
+                st.markdown(notif("info", "Upload your <b>e-config CSV</b> to begin."), unsafe_allow_html=True)
+            elif not capacity_file and not _is_scale and not _is_power and not loaded:
+                st.markdown(
+                    notif("info",
+                          "CSV uploaded. Click <b>Parse Files</b> to continue with CSV-only mode "
+                          "(Special Bid), or also upload Storage Modeller XLSX for full mode."),
+                    unsafe_allow_html=True,
+                )
+            elif _is_power and csv_file and not loaded:
+                st.markdown(notif("info", "Power e-config CSV uploaded — click <b>Parse Files</b>."), unsafe_allow_html=True)
+            elif not loaded:
+                st.markdown(notif("info", "Files ready — click <b>Parse Files</b>."), unsafe_allow_html=True)
+            else:
+                _csv_only_flag = st.session_state.get("project_data", {}).get("_csv_only", False)
+                _parsed_note = (
+                    "Parsed in <b>CSV-only mode</b> — capacity estimated from drives. "
+                    "Exec Summary and RFP require Storage Modeller XLSX."
+                    if _csv_only_flag else "Files parsed successfully. Continue below."
+                )
+                st.markdown(notif("ok" if not _csv_only_flag else "info", _parsed_note), unsafe_allow_html=True)
 
     # =========================================================================
     # STEP 2 — Project Details  (always visible, greyed-out when not loaded)
     # =========================================================================
-    st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
-    section("Step 2 — Project Details")
+    if wiz_step == 3:
+        _bk1, _bk2 = st.columns([1, 4])
+        with _bk1:
+            if st.button("← Back to summary", key="wiz_back_3", width="stretch"):
+                st.session_state["wiz_step"]   = 2
+                st.session_state["wiz_scroll"] = True
+                st.rerun()
+        st.markdown("<div style='height:16px'></div>", unsafe_allow_html=True)
+        section("Step 3 — Project Details")
 
-    pd1, pd2, pd3 = st.columns([1, 1, 1], gap="large")
+        pd1, pd2, pd3 = st.columns([1, 1, 1], gap="large")
 
-    with pd1:
-        st.session_state["client_name"] = st.text_input(
-            "Client / End-User Name",
-            value=st.session_state["client_name"],
-            placeholder="e.g. Acme Bank S.A.",
-            disabled=not loaded,
-        )
-        # Badge: country read from econfig CSV header
-        _econfig_cc    = (st.session_state.get("project_data") or {}).get("country_code", "") if loaded else ""
-        _econfig_cname = _COUNTRY_NAMES_MAP.get(_econfig_cc, _econfig_cc)
-        if loaded and _econfig_cc:
-            st.markdown(
-                f'<div style="font-size:11px;color:var(--gray-70);line-height:1.4;'
-                f'border-left:2px solid var(--blue-60);padding:3px 8px;margin:-6px 0 10px;'
-                f'background:#edf5ff">'
-                f'📍 <b>Pricing country from e-config:</b> {_econfig_cname} ({_econfig_cc})</div>',
-                unsafe_allow_html=True,
+        with pd1:
+            st.session_state["client_name"] = st.text_input(
+                "Client / End-User Name",
+                value=st.session_state["client_name"],
+                placeholder="e.g. Acme Bank S.A.",
+                disabled=not loaded,
             )
-
-        # Sales Rep dropdown — filtered to reps covering the econfig country.
-        # Builds two groups: matching territory reps first, then a separator +
-        # "— other —" + remaining reps (so user can still pick anyone).
-        _matched_reps = _reps_for_country(_econfig_cc)
-        _all_reps     = [r for r in IBM_SALES_REPS if r != IBM_SALES_REPS[0]]
-        _other_reps   = [r for r in _all_reps if r not in _matched_reps]
-        if _other_reps:
-            _rep_opts = (["— wybierz —"] + _matched_reps
-                         + ["──────────────"] + _other_reps)
-        else:
-            _rep_opts = ["— wybierz —"] + _matched_reps
-        # Keep current selection valid in new option list
-        _cur_rep = st.session_state["seller_name"]
-        if _cur_rep not in _rep_opts:
-            _cur_rep = "— wybierz —"
-        _rep_idx = _rep_opts.index(_cur_rep)
-        _sel_rep = st.selectbox(
-            "Sales Representative",
-            options=_rep_opts,
-            index=_rep_idx,
-            disabled=not loaded,
-            key="sel_seller_step2",
-            format_func=_rep_label,
-        )
-        # Ignore separator pseudo-option
-        if _sel_rep == "──────────────":
-            _sel_rep = "— wybierz —"
-        st.session_state["seller_name"] = _sel_rep
-
-        # Badge: territory of the selected rep
-        if loaded and _sel_rep and _sel_rep != "— wybierz —":
-            _rep_isos = _SALES_REP_COUNTRY.get(_sel_rep, [])
-            if _rep_isos:
-                _rep_territory = ", ".join(
-                    f"{_COUNTRY_NAMES_MAP.get(cc, cc)} ({cc})" for cc in _rep_isos
-                )
+            # Badge: country read from econfig CSV header
+            _econfig_cc    = (st.session_state.get("project_data") or {}).get("country_code", "") if loaded else ""
+            _econfig_cname = _COUNTRY_NAMES_MAP.get(_econfig_cc, _econfig_cc)
+            if loaded and _econfig_cc:
                 st.markdown(
                     f'<div style="font-size:11px;color:var(--gray-70);line-height:1.4;'
-                    f'border-left:2px solid var(--green-50);padding:3px 8px;margin:-6px 0 10px;'
-                    f'background:#defbe6">'
-                    f'👤 <b>Territory:</b> {_rep_territory}</div>',
+                    f'border-left:2px solid var(--blue-60);padding:3px 8px;margin:-6px 0 10px;'
+                    f'background:#edf5ff">'
+                    f'📍 <b>Pricing country from e-config:</b> {_econfig_cname} ({_econfig_cc})</div>',
                     unsafe_allow_html=True,
                 )
 
-    with pd2:
-        _dt_keys   = [d[0] for d in DEAL_TYPES]
-        _dt_labels = [d[1] for d in DEAL_TYPES]
-        _dt_idx    = (_dt_keys.index(st.session_state["deal_type"])
-                      if st.session_state["deal_type"] in _dt_keys else 0)
-        st.session_state["deal_type"] = _dt_keys[
-            _dt_labels.index(
-                st.selectbox(
-                    "Deal Type / Workload Scenario",
-                    options=_dt_labels,
-                    index=_dt_idx,
-                    disabled=not loaded,
-                    key="sel_deal_type",
-                    help="Selecting a scenario auto-fills texts in Special Bid and Executive Summary",
-                )
+            # Sales Rep dropdown — filtered to reps covering the econfig country.
+            # Builds two groups: matching territory reps first, then a separator +
+            # "— other —" + remaining reps (so user can still pick anyone).
+            _matched_reps = _reps_for_country(_econfig_cc)
+            _all_reps     = [r for r in IBM_SALES_REPS if r != IBM_SALES_REPS[0]]
+            _other_reps   = [r for r in _all_reps if r not in _matched_reps]
+            if _other_reps:
+                _rep_opts = (["— select —"] + _matched_reps
+                             + ["──────────────"] + _other_reps)
+            else:
+                _rep_opts = ["— select —"] + _matched_reps
+            # Keep current selection valid in new option list
+            _cur_rep = st.session_state["seller_name"]
+            if _cur_rep not in _rep_opts:
+                _cur_rep = "— select —"
+            _rep_idx = _rep_opts.index(_cur_rep)
+            _sel_rep = st.selectbox(
+                "Sales Representative",
+                options=_rep_opts,
+                index=_rep_idx,
+                disabled=not loaded,
+                key="sel_seller_step2",
+                format_func=_rep_label,
             )
-        ]
-        _cur_dt_key = st.session_state["deal_type"]
-        _cur_dt_desc = next((d[2] for d in DEAL_TYPES if d[0] == _cur_dt_key), "")
-        if loaded and _cur_dt_desc:
-            st.markdown(
-                f'<div style="font-size:11px;color:var(--gray-70);line-height:1.45;'
-                f'border-left:2px solid var(--blue-60);padding:4px 8px;margin:6px 0 10px;'
-                f'background:#edf5ff">{_cur_dt_desc}</div>',
-                unsafe_allow_html=True,
-            )
-        # Normalise due_date to a date object before setting the key
-        _dd_raw = st.session_state["due_date"]
-        if isinstance(_dd_raw, str) and _dd_raw:
-            try:
-                _dd_raw = datetime.strptime(_dd_raw, "%d %b %Y").date()
-            except ValueError:
-                _dd_raw = None
-        if "due_date_input" not in st.session_state:
-            st.session_state["due_date_input"] = _dd_raw
-        st.date_input(
-            "Bid / RFP Due Date",
-            min_value=date.today(),
-            format="DD/MM/YYYY",
-            disabled=not loaded,
-            help="Data zostanie wstawiona do Opportunity Context i tytułu oferty",
-            key="due_date_input",
-        )
-        st.session_state["due_date"] = st.session_state["due_date_input"]
-        _dd = st.session_state["due_date"]
-        if loaded and _dd:
-            _dd_str = _dd.strftime("%d %b %Y") if hasattr(_dd, "strftime") else str(_dd)
-            _days_ahead = (_dd - date.today()).days if hasattr(_dd, "strftime") else 0
-            if _days_ahead > 30:
-                _validity_days = _days_ahead
-                st.markdown(
-                    notif(
-                        "warn",
-                        f"Due date <b>{_dd_str}</b> is <b>{_validity_days} days</b> from today — "
-                        f"exceeds the standard 30-day bid validity. "
-                        f"Provide a reason below; it will be included in the Special Bid questionnaire."
-                    ),
-                    unsafe_allow_html=True,
-                )
-                _vr_labels = [r[1] for r in EXTENDED_VALIDITY_REASONS]
-                _vr_keys   = [r[0] for r in EXTENDED_VALIDITY_REASONS]
-                _vr_cur    = st.session_state["bid_validity_reason"]
-                _vr_idx    = (_vr_keys.index(_vr_cur) if _vr_cur in _vr_keys else 0)
-                _vr_sel = st.selectbox(
-                    "Extended validity reason",
-                    options=_vr_labels,
-                    index=_vr_idx,
-                    disabled=not loaded,
-                    key="sel_validity_reason",
-                    help="Required when bid validity exceeds 30 days — sent to IBM pricers",
-                )
-                st.session_state["bid_validity_reason"] = (
-                    _vr_keys[_vr_labels.index(_vr_sel)]
-                )
-                if not st.session_state["bid_validity_reason"]:
+            # Ignore separator pseudo-option
+            if _sel_rep == "──────────────":
+                _sel_rep = "— select —"
+            st.session_state["seller_name"] = _sel_rep
+
+            # Badge: territory of the selected rep
+            if loaded and _sel_rep and _sel_rep != "— select —":
+                _rep_isos = _SALES_REP_COUNTRY.get(_sel_rep, [])
+                if _rep_isos:
+                    _rep_territory = ", ".join(
+                        f"{_COUNTRY_NAMES_MAP.get(cc, cc)} ({cc})" for cc in _rep_isos
+                    )
                     st.markdown(
-                        notif("warn", "Select a reason to justify the extended validity period."),
+                        f'<div style="font-size:11px;color:var(--gray-70);line-height:1.4;'
+                        f'border-left:2px solid var(--green-50);padding:3px 8px;margin:-6px 0 10px;'
+                        f'background:#defbe6">'
+                        f'👤 <b>Territory:</b> {_rep_territory}</div>',
                         unsafe_allow_html=True,
                     )
-            else:
+
+        with pd2:
+            _dt_keys   = [d[0] for d in DEAL_TYPES]
+            _dt_labels = [d[1] for d in DEAL_TYPES]
+            _dt_idx    = (_dt_keys.index(st.session_state["deal_type"])
+                          if st.session_state["deal_type"] in _dt_keys else 0)
+            st.session_state["deal_type"] = _dt_keys[
+                _dt_labels.index(
+                    st.selectbox(
+                        "Deal Type / Workload Scenario",
+                        options=_dt_labels,
+                        index=_dt_idx,
+                        disabled=not loaded,
+                        key="sel_deal_type",
+                        help="Selecting a scenario auto-fills texts in Special Bid and Executive Summary",
+                    )
+                )
+            ]
+            _cur_dt_key = st.session_state["deal_type"]
+            _cur_dt_desc = next((d[2] for d in DEAL_TYPES if d[0] == _cur_dt_key), "")
+            if loaded and _cur_dt_desc:
                 st.markdown(
-                    notif("info", f"Due date <b>{_dd_str}</b> will appear in all generated documents."),
+                    f'<div style="font-size:11px;color:var(--gray-70);line-height:1.45;'
+                    f'border-left:2px solid var(--blue-60);padding:4px 8px;margin:6px 0 10px;'
+                    f'background:#edf5ff">{_cur_dt_desc}</div>',
+                    unsafe_allow_html=True,
+                )
+            # Normalise due_date to a date object before setting the key
+            _dd_raw = st.session_state["due_date"]
+            if isinstance(_dd_raw, str) and _dd_raw:
+                try:
+                    _dd_raw = datetime.strptime(_dd_raw, "%d %b %Y").date()
+                except ValueError:
+                    _dd_raw = None
+            if "due_date_input" not in st.session_state:
+                st.session_state["due_date_input"] = _dd_raw
+            st.date_input(
+                "Bid / RFP Due Date",
+                min_value=date.today(),
+                format="DD/MM/YYYY",
+                disabled=not loaded,
+                help="The date will be inserted into the Opportunity Context and the offer title",
+                key="due_date_input",
+            )
+            st.session_state["due_date"] = st.session_state["due_date_input"]
+            _dd = st.session_state["due_date"]
+            if loaded and _dd:
+                _dd_str = _dd.strftime("%d %b %Y") if hasattr(_dd, "strftime") else str(_dd)
+                _days_ahead = (_dd - date.today()).days if hasattr(_dd, "strftime") else 0
+                if _days_ahead > 30:
+                    _validity_days = _days_ahead
+                    st.markdown(
+                        notif(
+                            "warn",
+                            f"Due date <b>{_dd_str}</b> is <b>{_validity_days} days</b> from today — "
+                            f"exceeds the standard 30-day bid validity. "
+                            f"Provide a reason below; it will be included in the Special Bid questionnaire."
+                        ),
+                        unsafe_allow_html=True,
+                    )
+                    _vr_labels = [r[1] for r in EXTENDED_VALIDITY_REASONS]
+                    _vr_keys   = [r[0] for r in EXTENDED_VALIDITY_REASONS]
+                    _vr_cur    = st.session_state["bid_validity_reason"]
+                    _vr_idx    = (_vr_keys.index(_vr_cur) if _vr_cur in _vr_keys else 0)
+                    _vr_sel = st.selectbox(
+                        "Extended validity reason",
+                        options=_vr_labels,
+                        index=_vr_idx,
+                        disabled=not loaded,
+                        key="sel_validity_reason",
+                        help="Required when bid validity exceeds 30 days — sent to IBM pricers",
+                    )
+                    st.session_state["bid_validity_reason"] = (
+                        _vr_keys[_vr_labels.index(_vr_sel)]
+                    )
+                    if not st.session_state["bid_validity_reason"]:
+                        st.markdown(
+                            notif("warn", "Select a reason to justify the extended validity period."),
+                            unsafe_allow_html=True,
+                        )
+                else:
+                    st.markdown(
+                        notif("info", f"Due date <b>{_dd_str}</b> will appear in all generated documents."),
+                        unsafe_allow_html=True,
+                    )
+
+        def _pricing_fragment():
+            """Pricing column — MEP / Discount / Systems / EU Margin inputs."""
+            _proj_pd3  = st.session_state.get("project_data") or {}
+            _loaded    = st.session_state.get("project_loaded", False)
+            _lp_pd3    = (
+                _proj_pd3.get("list_price_hw", 0)
+                + _proj_pd3.get("list_price_sw", 0)
+                + _proj_pd3.get("list_price_support", 0)
+            ) if _loaded else 0.0
+            _ship_pd3  = _proj_pd3.get("shipping", 0) if _loaded else 0.0
+            _nsys_pd3  = int(st.session_state.get("num_systems", 1))
+            _curr_pd3  = _proj_pd3.get("currency", "EUR") if _loaded else "EUR"
+
+            _pd3_san_switches = _proj_pd3.get("san_switches", []) if _loaded else []
+            _pd3_has_fs       = bool(_proj_pd3.get("model_code", "")) if _loaded else False
+            _pd3_san_only     = bool(_pd3_san_switches) and not _pd3_has_fs
+            _pd3_fs_and_san   = _pd3_has_fs and bool(_pd3_san_switches)
+
+            _pd3_san_eu = 0.0
+            if _loaded and _pd3_san_switches:
+                _d_pd3 = float(st.session_state.get("discount_pct", 60.0))
+                for _sw_p in _pd3_san_switches:
+                    _sw_p_lp  = (_sw_p.get("list_price_hw", 0)
+                               + _sw_p.get("list_price_sw", 0)
+                               + _sw_p.get("list_price_support", 0))
+                    _sw_p_qty = _sw_p.get("qty", 1)
+                    _sw_p_sh  = _sw_p.get("shipping", 0.0)
+                    _pd3_san_eu += _sw_p_lp * _sw_p_qty * (1 - _d_pd3 / 100) + _sw_p_sh * _sw_p_qty
+
+            def _eu_from_disc(disc):
+                if _lp_pd3 <= 0:
+                    return 0.0
+                return round((_lp_pd3 * (1 - disc / 100) + _ship_pd3) * _nsys_pd3, 0)
+
+            def _disc_from_eu(eu):
+                if _lp_pd3 <= 0 or _nsys_pd3 <= 0:
+                    return st.session_state["discount_pct"]
+                d = (1.0 - (eu / _nsys_pd3 - _ship_pd3) / _lp_pd3) * 100.0
+                return round(max(5.0, min(95.0, d)), 1)
+
+            def _on_disc_change():
+                d = float(st.session_state["disc_num"])
+                st.session_state["discount_pct"] = d
+                new_mep = _eu_from_disc(d)
+                st.session_state["mep_input"]      = new_mep
+                st.session_state["mep_text_input"] = f"{int(new_mep):,}".replace(",", " ")
+
+            def _on_mep_change():
+                mep = float(st.session_state["mep_input"])
+                d   = _disc_from_eu(mep)
+                st.session_state["discount_pct"] = d
+                st.session_state["disc_num"]     = d
+                st.session_state["mep_input"]    = mep
+
+            def _on_mep_text_change():
+                raw = st.session_state.get("mep_text_input", "")
+                cleaned = re.sub(r"[^\d.]", "", raw.replace(" ", "").replace(",", ""))
+                try:
+                    val = float(cleaned) if cleaned else 0.0
+                except ValueError:
+                    return
+                st.session_state["mep_input"] = val
+                _on_mep_change()
+                st.session_state["mep_text_input"] = f"{int(val):,}".replace(",", " ")
+
+            def _on_systems_change():
+                n = int(st.session_state["num_systems_input"])
+                st.session_state["num_systems"] = n
+                _proj_s = st.session_state.get("project_data") or {}
+                _lp_s   = (_proj_s.get("list_price_hw", 0)
+                         + _proj_s.get("list_price_sw", 0)
+                         + _proj_s.get("list_price_support", 0))
+                _ship_s = _proj_s.get("shipping", 0)
+                d = float(st.session_state["discount_pct"])
+                new_mep = round((_lp_s * (1 - d / 100) + _ship_s) * n, 0)
+                st.session_state["mep_input"]      = new_mep
+                st.session_state["mep_text_input"] = f"{int(new_mep):,}".replace(",", " ")
+
+            def _on_margin_change():
+                st.session_state["eu_margin_pct"] = float(st.session_state["eu_margin_pct_input"])
+
+            # ── Init keys ────────────────────────────────────────────────────────
+            if "disc_num" not in st.session_state:
+                st.session_state["disc_num"] = float(st.session_state["discount_pct"])
+            if "num_systems_input" not in st.session_state:
+                st.session_state["num_systems_input"] = int(st.session_state["num_systems"])
+            if "eu_margin_pct_input" not in st.session_state:
+                st.session_state["eu_margin_pct_input"] = float(st.session_state["eu_margin_pct"])
+            _mep_from_disc = _eu_from_disc(st.session_state["discount_pct"])
+            if "mep_input" not in st.session_state or (_loaded and _mep_from_disc > 0 and st.session_state.get("mep_input", 0) == 0):
+                st.session_state["mep_input"] = _mep_from_disc
+                st.session_state["mep_text_input"] = f"{int(_mep_from_disc):,}".replace(",", " ")
+
+            # ── Notif ─────────────────────────────────────────────────────────────
+            disc = float(st.session_state["discount_pct"])
+            if _loaded:
+                if disc > 65:
+                    st.markdown(notif("warn", f"<b>{disc:.1f}%</b> — Special Bid questionnaire required."), unsafe_allow_html=True)
+                elif disc > 60:
+                    st.markdown(notif("info", f"<b>{disc:.1f}%</b> — above standard 60% baseline."), unsafe_allow_html=True)
+                else:
+                    st.markdown(notif("ok",   f"<b>{disc:.1f}%</b> — within standard baseline."), unsafe_allow_html=True)
+
+            # ── MEP text input ────────────────────────────────────────────────────
+            _mep_display = f"{int(st.session_state.get('mep_input', 0)):,}".replace(",", " ")
+            _mep_label = (
+                f"Requested MEP — SAN ({_curr_pd3})"         if _pd3_san_only else
+                f"Requested MEP — FlashSystem ({_curr_pd3})" if _pd3_fs_and_san else
+                f"Requested MEP ({_curr_pd3})"
+            )
+            st.text_input(
+                _mep_label,
+                value=_mep_display,
+                disabled=not _loaded,
+                help="Enter the requested MEP — Discount (%) updates automatically.",
+                key="mep_text_input",
+                on_change=_on_mep_text_change,
+                placeholder="0",
+            )
+
+            if _loaded and _pd3_fs_and_san and _pd3_san_eu > 0:
+                st.markdown(
+                    f'<div style="font-size:11px;color:var(--gray-70);margin:2px 0 6px;'
+                    f'border-left:3px solid var(--blue-60);padding:4px 8px;background:#f0f5ff;">'
+                    f'<b>SAN EU Price:</b> '
+                    f'<span style="font-weight:600;color:var(--gray-100)">'
+                    f'{_pd3_san_eu:,.0f} {_curr_pd3}</span>'
+                    f'&nbsp;·&nbsp;{sum(sw.get("qty",1) for sw in _pd3_san_switches)}× switch(es)'
+                    f'&nbsp;·&nbsp;same {disc:.1f}% discount'
+                    f'</div>',
                     unsafe_allow_html=True,
                 )
 
-    def _pricing_fragment():
-        """Pricing column — MEP / Discount / Systems / EU Margin inputs."""
-        _proj_pd3  = st.session_state.get("project_data") or {}
-        _loaded    = st.session_state.get("project_loaded", False)
-        _lp_pd3    = (
-            _proj_pd3.get("list_price_hw", 0)
-            + _proj_pd3.get("list_price_sw", 0)
-            + _proj_pd3.get("list_price_support", 0)
-        ) if _loaded else 0.0
-        _ship_pd3  = _proj_pd3.get("shipping", 0) if _loaded else 0.0
-        _nsys_pd3  = int(st.session_state.get("num_systems", 1))
-        _curr_pd3  = _proj_pd3.get("currency", "EUR") if _loaded else "EUR"
-
-        _pd3_san_switches = _proj_pd3.get("san_switches", []) if _loaded else []
-        _pd3_has_fs       = bool(_proj_pd3.get("model_code", "")) if _loaded else False
-        _pd3_san_only     = bool(_pd3_san_switches) and not _pd3_has_fs
-        _pd3_fs_and_san   = _pd3_has_fs and bool(_pd3_san_switches)
-
-        _pd3_san_eu = 0.0
-        if _loaded and _pd3_san_switches:
-            _d_pd3 = float(st.session_state.get("discount_pct", 60.0))
-            for _sw_p in _pd3_san_switches:
-                _sw_p_lp  = (_sw_p.get("list_price_hw", 0)
-                           + _sw_p.get("list_price_sw", 0)
-                           + _sw_p.get("list_price_support", 0))
-                _sw_p_qty = _sw_p.get("qty", 1)
-                _sw_p_sh  = _sw_p.get("shipping", 0.0)
-                _pd3_san_eu += _sw_p_lp * _sw_p_qty * (1 - _d_pd3 / 100) + _sw_p_sh * _sw_p_qty
-
-        def _eu_from_disc(disc):
-            if _lp_pd3 <= 0:
-                return 0.0
-            return round((_lp_pd3 * (1 - disc / 100) + _ship_pd3) * _nsys_pd3, 0)
-
-        def _disc_from_eu(eu):
-            if _lp_pd3 <= 0 or _nsys_pd3 <= 0:
-                return st.session_state["discount_pct"]
-            d = (1.0 - (eu / _nsys_pd3 - _ship_pd3) / _lp_pd3) * 100.0
-            return round(max(5.0, min(95.0, d)), 1)
-
-        def _on_disc_change():
-            d = float(st.session_state["disc_num"])
-            st.session_state["discount_pct"] = d
-            new_mep = _eu_from_disc(d)
-            st.session_state["mep_input"]      = new_mep
-            st.session_state["mep_text_input"] = f"{int(new_mep):,}".replace(",", " ")
-
-        def _on_mep_change():
-            mep = float(st.session_state["mep_input"])
-            d   = _disc_from_eu(mep)
-            st.session_state["discount_pct"] = d
-            st.session_state["disc_num"]     = d
-            st.session_state["mep_input"]    = mep
-
-        def _on_mep_text_change():
-            raw = st.session_state.get("mep_text_input", "")
-            cleaned = re.sub(r"[^\d.]", "", raw.replace(" ", "").replace(",", ""))
-            try:
-                val = float(cleaned) if cleaned else 0.0
-            except ValueError:
-                return
-            st.session_state["mep_input"] = val
-            _on_mep_change()
-            st.session_state["mep_text_input"] = f"{int(val):,}".replace(",", " ")
-
-        def _on_systems_change():
-            n = int(st.session_state["num_systems_input"])
-            st.session_state["num_systems"] = n
-            _proj_s = st.session_state.get("project_data") or {}
-            _lp_s   = (_proj_s.get("list_price_hw", 0)
-                     + _proj_s.get("list_price_sw", 0)
-                     + _proj_s.get("list_price_support", 0))
-            _ship_s = _proj_s.get("shipping", 0)
-            d = float(st.session_state["discount_pct"])
-            new_mep = round((_lp_s * (1 - d / 100) + _ship_s) * n, 0)
-            st.session_state["mep_input"]      = new_mep
-            st.session_state["mep_text_input"] = f"{int(new_mep):,}".replace(",", " ")
-
-        def _on_margin_change():
-            st.session_state["eu_margin_pct"] = float(st.session_state["eu_margin_pct_input"])
-
-        # ── Init keys ────────────────────────────────────────────────────────
-        if "disc_num" not in st.session_state:
-            st.session_state["disc_num"] = float(st.session_state["discount_pct"])
-        if "num_systems_input" not in st.session_state:
-            st.session_state["num_systems_input"] = int(st.session_state["num_systems"])
-        if "eu_margin_pct_input" not in st.session_state:
-            st.session_state["eu_margin_pct_input"] = float(st.session_state["eu_margin_pct"])
-        _mep_from_disc = _eu_from_disc(st.session_state["discount_pct"])
-        if "mep_input" not in st.session_state or (_loaded and _mep_from_disc > 0 and st.session_state.get("mep_input", 0) == 0):
-            st.session_state["mep_input"] = _mep_from_disc
-            st.session_state["mep_text_input"] = f"{int(_mep_from_disc):,}".replace(",", " ")
-
-        # ── Notif ─────────────────────────────────────────────────────────────
-        disc = float(st.session_state["discount_pct"])
-        if _loaded:
-            if disc > 65:
-                st.markdown(notif("warn", f"<b>{disc:.1f}%</b> — Special Bid questionnaire required."), unsafe_allow_html=True)
-            elif disc > 60:
-                st.markdown(notif("info", f"<b>{disc:.1f}%</b> — above standard 60% baseline."), unsafe_allow_html=True)
-            else:
-                st.markdown(notif("ok",   f"<b>{disc:.1f}%</b> — within standard baseline."), unsafe_allow_html=True)
-
-        # ── MEP text input ────────────────────────────────────────────────────
-        _mep_display = f"{int(st.session_state.get('mep_input', 0)):,}".replace(",", " ")
-        _mep_label = (
-            f"Requested MEP — SAN ({_curr_pd3})"         if _pd3_san_only else
-            f"Requested MEP — FlashSystem ({_curr_pd3})" if _pd3_fs_and_san else
-            f"Requested MEP ({_curr_pd3})"
-        )
-        st.text_input(
-            _mep_label,
-            value=_mep_display,
-            disabled=not _loaded,
-            help="Enter the requested MEP — Discount (%) updates automatically.",
-            key="mep_text_input",
-            on_change=_on_mep_text_change,
-            placeholder="0",
-        )
-
-        if _loaded and _pd3_fs_and_san and _pd3_san_eu > 0:
+            # ── Systems / Discount / EU Margin ────────────────────────────────────
             st.markdown(
-                f'<div style="font-size:11px;color:var(--gray-70);margin:2px 0 6px;'
-                f'border-left:3px solid var(--blue-60);padding:4px 8px;background:#f0f5ff;">'
-                f'<b>SAN EU Price:</b> '
-                f'<span style="font-weight:600;color:var(--gray-100)">'
-                f'{_pd3_san_eu:,.0f} {_curr_pd3}</span>'
-                f'&nbsp;·&nbsp;{sum(sw.get("qty",1) for sw in _pd3_san_switches)}× switch(es)'
-                f'&nbsp;·&nbsp;same {disc:.1f}% discount'
-                f'</div>',
+                '<div style="font-size:11px;color:var(--gray-70);margin:8px 0 2px">Price adjustments</div>',
                 unsafe_allow_html=True,
             )
+            _ns_col2, _disc_col2, _em_col2 = st.columns(3, gap="small")
 
-        # ── Systems / Discount / EU Margin ────────────────────────────────────
-        st.markdown(
-            '<div style="font-size:11px;color:var(--gray-70);margin:8px 0 2px">Price adjustments</div>',
-            unsafe_allow_html=True,
-        )
-        _ns_col2, _disc_col2, _em_col2 = st.columns(3, gap="small")
+            with _ns_col2:
+                st.number_input(
+                    "Systems",
+                    min_value=1, max_value=99,
+                    step=1,
+                    disabled=not _loaded,
+                    help="Multiplies total price. When > 1, a note is added to the Exec Summary.",
+                    key="num_systems_input",
+                    on_change=_on_systems_change,
+                )
+                st.session_state["num_systems"] = st.session_state["num_systems_input"]
 
-        with _ns_col2:
-            st.number_input(
-                "Systems",
-                min_value=1, max_value=99,
-                step=1,
-                disabled=not _loaded,
-                help="Multiplies total price. When > 1, a note is added to the Exec Summary.",
-                key="num_systems_input",
-                on_change=_on_systems_change,
-            )
-            st.session_state["num_systems"] = st.session_state["num_systems_input"]
+            with _disc_col2:
+                st.number_input(
+                    "Discount (%)",
+                    min_value=5.0, max_value=95.0,
+                    step=0.5,
+                    format="%.1f",
+                    disabled=not _loaded,
+                    key="disc_num",
+                    on_change=_on_disc_change,
+                )
 
-        with _disc_col2:
-            st.number_input(
-                "Discount (%)",
-                min_value=5.0, max_value=95.0,
-                step=0.5,
-                format="%.1f",
-                disabled=not _loaded,
-                key="disc_num",
-                on_change=_on_disc_change,
-            )
+            with _em_col2:
+                st.number_input(
+                    "EU Margin (%)",
+                    min_value=0.0, max_value=100.0,
+                    step=0.5,
+                    format="%.1f",
+                    disabled=not _loaded,
+                    help="Partner margin deducted from EU price to get BP price.",
+                    key="eu_margin_pct_input",
+                    on_change=_on_margin_change,
+                )
+                st.session_state["eu_margin_pct"] = st.session_state["eu_margin_pct_input"]
 
-        with _em_col2:
-            st.number_input(
-                "EU Margin (%)",
-                min_value=0.0, max_value=100.0,
-                step=0.5,
-                format="%.1f",
-                disabled=not _loaded,
-                help="Partner margin deducted from EU price to get BP price.",
-                key="eu_margin_pct_input",
-                on_change=_on_margin_change,
-            )
-            st.session_state["eu_margin_pct"] = st.session_state["eu_margin_pct_input"]
-
-    with pd3:
-        _pricing_fragment()
+        with pd3:
+            _pricing_fragment()
 
     # =========================================================================
     # STEP 3 — only shown after parsing
     # =========================================================================
-    if not loaded:
+    if not loaded or wiz_step == 1:
         st.markdown("<br>", unsafe_allow_html=True)
 
         # Welcome feature tiles
@@ -2709,16 +2900,27 @@ a.pl-card:hover { color: inherit !important; }
     _has_fs       = bool(project.get("model_code", ""))
 
     # ── Metrics strip — pure HTML grid, equal height guaranteed ──────────
-    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+    if wiz_step == 2:
+        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        # ── Back button at the TOP of step 2 ──────────────────────────────────
+        _top_back, _top_spacer = st.columns([1, 5])
+        with _top_back:
+            if st.button("← Back", key="wiz_back_2_top", width="stretch"):
+                st.session_state["wiz_step"]    = 1
+                st.session_state["wiz_restore"] = bool(project.get("_preset"))
+                st.session_state["wiz_scroll"]  = True
+                st.rerun()
+        st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
     _is_power_section = (st.session_state.get("product_line") == "power")
-    if _is_power_section:
-        section("Configuration at a Glance — IBM Power")
-    elif _has_fs and _has_san:
-        section("Configuration at a Glance — FlashSystem")
-    elif _has_san and not _has_fs:
-        section("Configuration at a Glance — SAN")
-    else:
-        section("Configuration at a Glance")
+    if wiz_step == 2:
+        if _is_power_section:
+            section("Configuration at a Glance — IBM Power")
+        elif _has_fs and _has_san:
+            section("Configuration at a Glance — FlashSystem")
+        elif _has_san and not _has_fs:
+            section("Configuration at a Glance — SAN")
+        else:
+            section("Configuration at a Glance")
 
     _drive_qty  = project.get("drives_count", 0)
     _drive_disp = re.match(r"([\d.]+)\s*TB", _drive_raw)
@@ -2754,555 +2956,578 @@ a.pl-card:hover { color: inherit !important; }
     _is_scale_view = (st.session_state.get("product_line") == "scale")
     _is_power_view = (st.session_state.get("product_line") == "power")
 
-    if _is_power_view:
-        # ── IBM Power kafelki ─────────────────────────────────────────────
-        _pw_cores     = project.get("total_cores_activated", project.get("physical_cores", 0))
-        _pw_phys      = project.get("physical_cores", _pw_cores)
-        _pw_proc      = project.get("processor_desc", "Power11")
-        _pw_ghz_min   = project.get("processor_ghz_min", 0.0)
-        _pw_ghz_max   = project.get("processor_ghz_max", 0.0)
-        _pw_ghz_str   = (f"{_pw_ghz_min:.1f}–{_pw_ghz_max:.1f} GHz"
-                         if _pw_ghz_min else "Power11")
-        _pw_mem_tb    = project.get("memory_tb", 0.0)
-        _pw_mem_gb    = project.get("memory_gb", 0)
-        _pw_mem_type  = project.get("memory_type", "DDR5")
-        _pw_mem_freq  = project.get("memory_freq_mhz", 4000)
-        _pw_mem_mirr  = project.get("memory_mirroring", False)
-        _pw_nvme      = project.get("nvme_count", 0)
-        _pw_nvme_d    = project.get("nvme_desc", "NVMe U.2")
-        _pw_fc        = project.get("fc_ports", 0)
-        _pw_roce      = project.get("roce_adapters", 0)
-        _pw_roce_spd  = project.get("roce_speed_gbps", 25)
-        _pw_os_p      = project.get("os_primary", "Linux")
-        _pw_os_s      = project.get("os_secondary", "")
-        _pw_sap       = project.get("sap_hana", False)
-        _pw_labs      = project.get("expert_labs", False)
-        _pw_labs_p    = project.get("expert_labs_price", 0.0)
-        _pw_model_sh  = model_info.get("short", project.get("model_name", model_code))
-        _pw_model_nm  = model_info.get("name", project.get("model_name", model_code))
-        _pw_os_str    = _pw_os_p + (f" + {_pw_os_s}" if _pw_os_s else "")
+    if wiz_step == 2:
+        if _is_power_view:
+            # ── IBM Power kafelki ─────────────────────────────────────────────
+            _pw_cores     = project.get("total_cores_activated", project.get("physical_cores", 0))
+            _pw_phys      = project.get("physical_cores", _pw_cores)
+            _pw_proc      = project.get("processor_desc", "Power11")
+            _pw_ghz_min   = project.get("processor_ghz_min", 0.0)
+            _pw_ghz_max   = project.get("processor_ghz_max", 0.0)
+            _pw_ghz_str   = (f"{_pw_ghz_min:.1f}–{_pw_ghz_max:.1f} GHz"
+                             if _pw_ghz_min else "Power11")
+            _pw_mem_tb    = project.get("memory_tb", 0.0)
+            _pw_mem_gb    = project.get("memory_gb", 0)
+            _pw_mem_type  = project.get("memory_type", "DDR5")
+            _pw_mem_freq  = project.get("memory_freq_mhz", 4000)
+            _pw_mem_mirr  = project.get("memory_mirroring", False)
+            _pw_nvme      = project.get("nvme_count", 0)
+            _pw_nvme_d    = project.get("nvme_desc", "NVMe U.2")
+            _pw_fc        = project.get("fc_ports", 0)
+            _pw_roce      = project.get("roce_adapters", 0)
+            _pw_roce_spd  = project.get("roce_speed_gbps", 25)
+            _pw_os_p      = project.get("os_primary", "Linux")
+            _pw_os_s      = project.get("os_secondary", "")
+            _pw_sap       = project.get("sap_hana", False)
+            _pw_labs      = project.get("expert_labs", False)
+            _pw_labs_p    = project.get("expert_labs_price", 0.0)
+            _pw_model_sh  = model_info.get("short", project.get("model_name", model_code))
+            _pw_model_nm  = model_info.get("name", project.get("model_name", model_code))
+            _pw_os_str    = _pw_os_p + (f" + {_pw_os_s}" if _pw_os_s else "")
 
-        # EU/BP for Power — include services in list price
-        _pw_list_svc  = project.get("list_price_services", 0.0)
-        _pw_lp_total  = (project.get("list_price_hw", 0)
-                       + project.get("list_price_sw", 0)
-                       + project.get("list_price_support", 0)
-                       + _pw_list_svc)
-        _pw_eu        = (_pw_lp_total * (1 - discount_pct / 100) + _shipping) * _num_sys
-        _pw_bp        = _pw_eu * (1 - _eu_margin / 100)
+            # EU/BP for Power — include services in list price
+            _pw_list_svc  = project.get("list_price_services", 0.0)
+            _pw_lp_total  = (project.get("list_price_hw", 0)
+                           + project.get("list_price_sw", 0)
+                           + project.get("list_price_support", 0)
+                           + _pw_list_svc)
+            _pw_eu        = (_pw_lp_total * (1 - discount_pct / 100) + _shipping) * _num_sys
+            _pw_bp        = _pw_eu * (1 - _eu_margin / 100)
 
-        _pw_labs_tile = ""
-        if _pw_labs and _pw_labs_p:
-            _pw_labs_tile = _tile("Expert Labs",
-                                  f"{project.get('expert_labs_qty',1)} × Project Unit",
-                                  f"{_pw_labs_p:,.0f} {_curr} · Onsite")
+            _pw_labs_tile = ""
+            if _pw_labs and _pw_labs_p:
+                _pw_labs_tile = _tile("Expert Labs",
+                                      f"{project.get('expert_labs_qty',1)} × Project Unit",
+                                      f"{_pw_labs_p:,.0f} {_curr} · Onsite")
 
-        st.markdown(
-            '<div class="ibm-metric-row">'
-            + _tile("Model", _pw_model_sh, f"{_pw_model_nm} · {model_code}")
-            + _tile("Processor", _pw_ghz_str, _pw_proc)
-            + _tile("Activated Cores", str(_pw_cores),
-                    f"{_pw_phys} total physical" if _pw_phys != _pw_cores else "all physical cores")
-            + _tile("Memory",
-                    f"{_pw_mem_tb:.1f} TB" if _pw_mem_tb else f"{_pw_mem_gb:,} GB",
-                    f"{_pw_mem_type} {_pw_mem_freq} MHz"
-                    + (" · AMM" if _pw_mem_mirr else ""))
-            + _tile("NVMe Storage",
-                    f"{_pw_nvme} × drives" if _pw_nvme else "—",
-                    _pw_nvme_d[:40] if _pw_nvme_d else "")
-            + _tile("FC Ports",
-                    f"{_pw_fc} × 32 Gb FC" if _pw_fc else "—",
-                    "Fibre Channel")
-            + _tile("RoCE Adapters",
-                    f"{_pw_roce} × {_pw_roce_spd} GbE" if _pw_roce else "—",
-                    "dual-port RoCE")
-            + _tile("OS Support", _pw_os_str, "")
-            + _tile("SAP HANA",
-                    "✓ TDI Certified" if _pw_sap else "Not configured",
-                    "SAP HANA TDI" if _pw_sap else "")
-            + _tile("Support", _sup_name,
-                    f"{_sup_years} yr{' ' + _sup_fix_str if _sup_fix_str else ''}"
-                    if _sup_years != "—" else "—")
-            + _pw_labs_tile
-            + _tile("EU Price", f"{_pw_eu:,.0f} {_curr}",
-                    f"{_num_sys} × system" if _num_sys > 1 else "= Requested MEP")
-            + _tile("BP Price", f"{_pw_bp:,.0f} {_curr}",
-                    f"margin {_eu_margin:.0f}%")
-            + '</div>',
-            unsafe_allow_html=True,
-        )
-    elif _is_scale_view:
-        # ── Storage Scale kafelki ─────────────────────────────────────────
-        _sc_data_nodes  = project.get("num_data_nodes", 1) or 1
-        _sc_proto_nodes = project.get("num_protocol_nodes", 0)
-        _sc_cache_lbl   = project.get("cache_label", "")
-        _sc_cache_gb    = project.get("cache_gb", 0)
-        _sc_ib_n        = project.get("ib_adapters", 0)
-        _sc_ib_desc     = project.get("ib_adapter_desc", "IB NDR adapter")
-        _sc_bw_r        = project.get("throughput_read_gbs",  0.0)
-        _sc_bw_w        = project.get("throughput_write_gbs", 0.0)
-        _sc_bw_r_gibs   = project.get("throughput_read_gibs",  0.0)
-        _sc_bw_w_gibs   = project.get("throughput_write_gibs", 0.0)
-        _sc_has_hdd     = project.get("has_hdd_shelf", False)
-        _sc_hdd_raw_tb  = project.get("hdd_raw_tb",  0.0)
-        _sc_hdd_raw_tib = project.get("hdd_raw_tib", 0.0)
-        _sc_hdd_type    = project.get("hdd_drive_type", "")
-        _sc_hdd_cnt     = project.get("hdd_drives_count", 0)
-        _sc_labs_qty    = project.get("expert_labs_qty", 0)
-        _sc_labs_price  = project.get("expert_labs_price", 0.0)
-        _sc_labs_desc   = project.get("expert_labs_desc", "")
-
-        # Utility node summary for tile
-        # Protocol Node qty comes from SYSTEM SUMMARY "System Quantity" line
-        _sc_util = project.get("utility_nodes", [])
-        if _sc_util:
-            _sc_util_parts = []
-            for u in _sc_util:
-                _u_qty = u["qty"]
-                # Override Protocol Node qty with value from SYSTEM SUMMARY
-                if "Protocol" in u["type"] and _sc_proto_nodes > 0:
-                    _u_qty = _sc_proto_nodes
-                _sc_util_parts.append(
-                    f"{_u_qty} × {u['type'].replace('Protocol Node','Protocol').replace('Management Server','Mgmt')}"
-                )
-            _sc_util_str = " + ".join(_sc_util_parts)
-            _sc_util_detail = ", ".join(
-                f"{u['qty']} × {u['mtm']}" + (f" ({u['memory']})" if u["memory"] else "")
-                for u in _sc_util
-            )
-        else:
-            _sc_util_str    = (f"{_sc_proto_nodes} × Protocol" if _sc_proto_nodes else "—")
-            _sc_util_detail = ""
-
-        # Drive label for Scale — NVMe drives only (HDD shown in separate tile)
-        _sc_nvme_qty  = project.get("drives_per_node", 0) or _drive_qty
-        _sc_drive_lbl = (f"{_sc_nvme_qty} × {_drive_disp.group(1)} TB NVMe"
-                         if _drive_disp else f"{_sc_nvme_qty} × {_drive_raw}")
-
-        # Model tile — show short name (ESS3500) + MTM
-        _sc_model_short = model_info.get("short", model_info.get("name", model_code))
-        _sc_model_name  = model_info.get("name", model_code)
-
-        # HDD shelf tile
-        _hdd_tile = ""
-        if _sc_has_hdd and _sc_hdd_cnt:
-            _hdd_cnt_str  = f"{_sc_hdd_cnt} × {_sc_hdd_type.split(' ')[0]} HDD" if _sc_hdd_type else f"{_sc_hdd_cnt} × HDD"
-            _hdd_cap_str  = f"{_sc_hdd_raw_tib:.1f} TiB" if _sc_hdd_raw_tib else "—"
-            _hdd_cap_sub  = f"{_sc_hdd_raw_tb:.0f} TB raw · 4U102 shelf"
-            _hdd_tile     = _tile("HDD Shelf Capacity", _hdd_cap_str, _hdd_cap_sub)
-
-        # Expert Labs tile
-        _labs_tile = ""
-        if _sc_labs_qty:
-            _labs_val  = f"{_sc_labs_qty} × Project Unit"
-            _labs_sub  = f"{_sc_labs_price:,.0f} {_curr} · Onsite" if _sc_labs_price else "Onsite"
-            _labs_tile = _tile("Expert Labs", _labs_val, _labs_sub)
-
-        st.markdown(
-            '<div class="ibm-metric-row">'
-            + _tile("Model",
-                    _sc_model_short,
-                    f"{_sc_data_nodes} data node(s) · {_sc_model_name} · {model_code}")
-            + _tile("NVMe Drives",
-                    _sc_drive_lbl,
-                    project.get("drive_type", "—"))
-            + _tile("Raw",
-                    f"{project.get('raw_tib',0):.1f} TiB",
-                    f"{project.get('raw_tb',0):.1f} TB")
-            + _tile("Usable",
-                    f"{project.get('usable_tib',0):.1f} TiB",
-                    f"{project.get('usable_tb',0):.1f} TB · {project.get('raid_type','Erasure Code')}")
-            + _hdd_tile
-            + _tile("Cache (data node)",
-                    f"{_sc_cache_gb} GB" if _sc_cache_gb else "—",
-                    _sc_cache_lbl or "DDR4")
-            + _tile("Protocol Node",
-                    _sc_util_str,
-                    _sc_util_detail)
-            + _tile("IB Adapters",
-                    f"{_sc_ib_n} × adapter" if _sc_ib_n else "—",
-                    _sc_ib_desc[:40] if _sc_ib_desc else "")
-            + _tile("Support", _sup_name,
-                    f"{_sup_years} yr{' ' + _sup_fix_str if _sup_fix_str else ''}" if _sup_years != "—" else "—")
-            + _labs_tile
-            + _tile("Max Read Bandwidth",
-                    f"{_sc_bw_r:.2f} GB/s" if _sc_bw_r else "—",
-                    f"{_sc_bw_r_gibs:.2f} GiB/s" if _sc_bw_r else "upload modeller file")
-            + _tile("Max Write Bandwidth",
-                    f"{_sc_bw_w:.2f} GB/s" if _sc_bw_w else "—",
-                    f"{_sc_bw_w_gibs:.2f} GiB/s" if _sc_bw_w else "")
-            + _tile("BP Price", f"{_bp:,.0f} {_curr}",
-                    f"{_num_sys} × system" if _num_sys > 1 else "")
-            + _tile("End User Price", f"{_eu:,.0f} {_curr}",
-                    "= Requested MEP")
-            + '</div>',
-            unsafe_allow_html=True,
-        )
-    elif _has_fs:
-        # ── FlashSystem kafelki ───────────────────────────────────────────
-        _is_hybrid    = project.get("is_hybrid", False)
-        _drive_lbl    = (f"{_drive_qty} × {_drive_disp.group(1)} TB FCM"
-                         if _drive_disp else f"{_drive_qty} × {_drive_raw}")
-        _eff_tib      = project.get("effective_tib", 0.0)
-        _eff_tb       = project.get("effective_tb", 0.0)
-        _comp_pct     = project.get("compression_pct", 0.0)
-        _dedup_pct    = project.get("dedup_pct", 0.0)
-        _dr_savings   = min(_comp_pct + _dedup_pct, 99.0) / 100.0
-        _dr_ratio     = (1.0 / (1.0 - _dr_savings)) if _dr_savings > 0 else 1.0
-        _dr_str       = f"{_dr_ratio:.2f}:1"
-        _dr_detail    = f"Compr {_comp_pct:.0f}% · Dedup {_dedup_pct:.0f}%"
-
-        _hdd_cnt  = project.get("hdd_drives_count", 0)
-        _has_hdd  = _is_hybrid and _hdd_cnt > 0
-
-        # ── Row 1 — NVMe flash array ──────────────────────────────────────
-        # When hybrid: raw/usable show SSD-only figures; combined totals go to HDD section
-        _raw_sub  = f"{project.get('raw_tb', 0):.1f} TB"
-        _use_sub  = f"{project.get('usable_tb', 0):.1f} TB · {project.get('raid_type', 'DRAID6')}"
-
-        st.markdown(
-            '<div class="ibm-metric-row">'
-            + _tile("Model", model_info.get("short", model_code),
-                    model_info.get("name", model_code))
-            + _tile("FCM Drives" if _is_hybrid else "Drives", _drive_lbl, _drive_short)
-            + _tile("Raw",    f"{project.get('raw_tib', 0):.1f} TiB", _raw_sub)
-            + _tile("Usable", f"{project.get('usable_tib', 0):.1f} TiB", _use_sub)
-            + _tile("Effective", f"{_eff_tib:.1f} TiB" if _eff_tib else "—",
-                                 f"{_eff_tb:.1f} TB" if _eff_tb else "upload capacity file")
-            + _tile("Data Reduction", _dr_str if (_comp_pct or _dedup_pct) else "—",
-                    _dr_detail if (_comp_pct or _dedup_pct) else "")
-            + _tile("Cache", f"{project.get('cache_gb', 0)} GB" if project.get('cache_gb') else "—",
-                    f"per I/O group · {project.get('io_groups', 2)} I/O group{'s' if project.get('io_groups', 2) != 1 else ''}")
-            + _tile("Support", _sup_name,
-                    f"{_sup_years} yr{' ' + _sup_fix_str if _sup_fix_str else ''}" if _sup_years != "—" else "—")
-            + _tile("Workload IOPS &lt;1ms",
-                    f"{iops_sub1:,}" if iops_sub1 else "—",
-                    f"{lat_sub1:.3f} ms" if iops_sub1 else "upload perf file")
-            + _tile("Bandwidth &lt;1ms",
-                    f"{bw_sub1:,.0f} MiB/s" if bw_sub1 else "—",
-                    f"at {iops_sub1:,} IOPS" if bw_sub1 else "")
-            + _tile("BP Price", f"{_bp:,.0f} {_curr}",
-                    f"{_num_sys} × system" if _num_sys > 1 else "")
-            + _tile("End User Price", f"{_eu:,.0f} {_curr}",
-                    "= Requested MEP")
-            + '</div>',
-            unsafe_allow_html=True,
-        )
-
-        # ── Row 2 — HDD expansion shelf (hybrid only) ─────────────────────
-        if _has_hdd:
-            st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
-            section("Configuration at a Glance — HDD Expansion Shelf")
-            _hdd_dt      = project.get("hdd_drive_type", "")
-            _hdd_raw_tib = project.get("hdd_raw_tib",    0.0)
-            _hdd_raw_tb  = project.get("hdd_raw_tb",     0.0)
-            _hdd_use_tib = project.get("hdd_usable_tib", 0.0)
-            _hdd_use_tb  = project.get("hdd_usable_tb",  0.0)
-            _hdd_enc     = project.get("hdd_enclosure",  "")
-            _hdd_cap_m   = re.match(r"([\d.]+\s*TB)", _hdd_dt)
-            _hdd_drv_lbl = (f"{_hdd_cnt} × {_hdd_cap_m.group(1)} NL-SAS"
-                            if _hdd_cap_m and _hdd_cnt else f"{_hdd_cnt} × HDD")
-            # Combined SSD+HDD totals
-            _total_raw_tib = project.get("raw_tib",    0.0) + _hdd_raw_tib
-            _total_raw_tb  = project.get("raw_tb",     0.0) + _hdd_raw_tb
-            _total_use_tib = project.get("usable_tib", 0.0) + _hdd_use_tib
-            _total_use_tb  = project.get("usable_tb",  0.0) + _hdd_use_tb
             st.markdown(
                 '<div class="ibm-metric-row">'
-                + _tile("Enclosure", _hdd_enc if _hdd_enc else "Expansion shelf",
-                        "NL-SAS HDD · attached to FlashSystem")
-                + _tile("HDD Drives",  _hdd_drv_lbl,
-                        _hdd_dt[:40] if _hdd_dt else "NL-SAS")
-                + _tile("HDD Raw",
-                        f"{_hdd_raw_tib:.1f} TiB",
-                        f"{_hdd_raw_tb:.1f} TB")
-                + _tile("HDD Usable",
-                        f"{_hdd_use_tib:.1f} TiB" if _hdd_use_tib else "—",
-                        f"{_hdd_use_tb:.1f} TB · DRAID6")
-                + _tile("Combined Raw (SSD+HDD)",
-                        f"{_total_raw_tib:.1f} TiB",
-                        f"{_total_raw_tb:.1f} TB")
-                + _tile("Combined Usable (SSD+HDD)",
-                        f"{_total_use_tib:.1f} TiB",
-                        f"{_total_use_tb:.1f} TB")
+                + _tile("Model", _pw_model_sh, f"{_pw_model_nm} · {model_code}")
+                + _tile("Processor", _pw_ghz_str, _pw_proc)
+                + _tile("Activated Cores", str(_pw_cores),
+                        f"{_pw_phys} total physical" if _pw_phys != _pw_cores else "all physical cores")
+                + _tile("Memory",
+                        f"{_pw_mem_tb:.0f} TB" if _pw_mem_tb else f"{_pw_mem_gb:,} GB",
+                        f"{_pw_mem_type} {_pw_mem_freq} MHz"
+                        + (" · AMM" if _pw_mem_mirr else ""))
+                + _tile("NVMe Storage",
+                        f"{_pw_nvme} × drives" if _pw_nvme else "—",
+                        _pw_nvme_d[:40] if _pw_nvme_d else "")
+                + _tile("FC Ports",
+                        f"{_pw_fc} × 32 Gb FC" if _pw_fc else "—",
+                        "Fibre Channel")
+                + _tile("RoCE Adapters",
+                        f"{_pw_roce} × {_pw_roce_spd} GbE" if _pw_roce else "—",
+                        "dual-port RoCE")
+                + _tile("OS Support", _pw_os_str, "")
+                + _tile("SAP HANA",
+                        "✓ TDI Certified" if _pw_sap else "Not configured",
+                        "SAP HANA TDI" if _pw_sap else "")
+                + _tile("Support", _sup_name,
+                        f"{_sup_years} yr{' ' + _sup_fix_str if _sup_fix_str else ''}"
+                        if _sup_years != "—" else "—")
+                + _pw_labs_tile
+                + _tile("EU Price", f"{_pw_eu:,.0f} {_curr}",
+                        f"{_num_sys} × system" if _num_sys > 1 else "= Requested MEP")
+                + _tile("BP Price", f"{_pw_bp:,.0f} {_curr}",
+                        f"margin {_eu_margin:.0f}%")
                 + '</div>',
                 unsafe_allow_html=True,
             )
+        elif _is_scale_view:
+            # ── Storage Scale kafelki ─────────────────────────────────────────
+            _sc_data_nodes  = project.get("num_data_nodes", 1) or 1
+            _sc_proto_nodes = project.get("num_protocol_nodes", 0)
+            _sc_cache_lbl   = project.get("cache_label", "")
+            _sc_cache_gb    = project.get("cache_gb", 0)
+            _sc_ib_n        = project.get("ib_adapters", 0)
+            _sc_ib_desc     = project.get("ib_adapter_desc", "IB NDR adapter")
+            _sc_bw_r        = project.get("throughput_read_gbs",  0.0)
+            _sc_bw_w        = project.get("throughput_write_gbs", 0.0)
+            _sc_bw_r_gibs   = project.get("throughput_read_gibs",  0.0)
+            _sc_bw_w_gibs   = project.get("throughput_write_gibs", 0.0)
+            _sc_has_hdd     = project.get("has_hdd_shelf", False)
+            _sc_hdd_raw_tb  = project.get("hdd_raw_tb",  0.0)
+            _sc_hdd_raw_tib = project.get("hdd_raw_tib", 0.0)
+            _sc_hdd_type    = project.get("hdd_drive_type", "")
+            _sc_hdd_cnt     = project.get("hdd_drives_count", 0)
+            _sc_labs_qty    = project.get("expert_labs_qty", 0)
+            _sc_labs_price  = project.get("expert_labs_price", 0.0)
+            _sc_labs_desc   = project.get("expert_labs_desc", "")
 
-    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
-
-    # ── SAN Configuration at a Glance (only when SAN switches are present) ─
-    if _has_san:
-        if _has_fs:
-            section("Configuration at a Glance — SAN")
-        # build one tile per unique switch model, grouped by model_code
-        # collect switches — deduplicate by model_code, sum qty
-        _san_grouped: dict[str, dict] = {}
-        for _sw in _san_switches:
-            _k = _sw["model_code"]
-            if _k not in _san_grouped:
-                _san_grouped[_k] = dict(_sw)
-            else:
-                _san_grouped[_k]["qty"] += _sw["qty"]
-                # accumulate price
-                for _pf in ("list_price_hw", "list_price_sw", "list_price_support",
-                            "list_price_total", "shipping"):
-                    _san_grouped[_k][_pf] = (
-                        _san_grouped[_k].get(_pf, 0.0) + _sw.get(_pf, 0.0)
+            # Utility node summary for tile
+            # Protocol Node qty comes from SYSTEM SUMMARY "System Quantity" line
+            _sc_util = project.get("utility_nodes", [])
+            if _sc_util:
+                _sc_util_parts = []
+                for u in _sc_util:
+                    _u_qty = u["qty"]
+                    # Override Protocol Node qty with value from SYSTEM SUMMARY
+                    if "Protocol" in u["type"] and _sc_proto_nodes > 0:
+                        _u_qty = _sc_proto_nodes
+                    _sc_util_parts.append(
+                        f"{_u_qty} × {u['type'].replace('Protocol Node','Protocol').replace('Management Server','Mgmt')}"
                     )
+                _sc_util_str = " + ".join(_sc_util_parts)
+                _sc_util_detail = ", ".join(
+                    f"{u['qty']} × {u['mtm']}" + (f" ({u['memory']})" if u["memory"] else "")
+                    for u in _sc_util
+                )
+            else:
+                _sc_util_str    = (f"{_sc_proto_nodes} × Protocol" if _sc_proto_nodes else "—")
+                _sc_util_detail = ""
 
-        for _sw_data in _san_grouped.values():
-            _sw_qty          = _sw_data.get("qty", 1)
-            _sw_name         = _sw_data.get("switch_short", _sw_data.get("model_code", ""))
-            _sw_model        = _sw_data.get("model_code", "")
-            _sw_brocade      = _sw_data.get("brocade_model", "")
-            _sw_exhaust      = _sw_data.get("exhaust", "")
-            _sw_exhaust_str  = f" · {_sw_exhaust} exhaust" if _sw_exhaust else ""
-            _sw_form         = _sw_data.get("form_factor", "")
-            _sw_max_ports    = _sw_data.get("max_ports", 0)
-            _sw_active_ports = _sw_data.get("active_ports", 0)
-            _sw_speed        = _sw_data.get("port_speed_gbps", 0)
-            _sw_sup_info     = _sw_data.get("support_info") or {}
-            _sw_sup_name     = _sw_sup_info.get("name", "—")
-            _sw_sup_yrs      = _sw_sup_info.get("years", "—")
-            _sw_sup_fix      = _sw_sup_info.get("fix_time_hours", "")
-            _sw_sup_fix_str  = f" · {_sw_sup_fix}" if _sw_sup_fix else ""
-            _sw_lp_hw        = _sw_data.get("list_price_hw", 0.0)
-            _sw_lp_sup       = _sw_data.get("list_price_support", 0.0)
-            _sw_lp_sw        = _sw_data.get("list_price_sw", 0.0)
-            _sw_ship         = _sw_data.get("shipping", 0.0)
-            _sw_curr         = _sw_data.get("currency", _curr)
-            # For SAN-only: honour num_systems as additional multiplier so the
-            # price tiles update when the user edits "Systems" in Step 2.
-            # _sw_qty already reflects the qty from the parsed config (e.g. 2× SAN64B-7);
-            # num_systems acts as a further "how many of this config" multiplier.
-            _sw_ns_mult      = _num_sys if not _has_fs else 1
-            _sw_lp_total     = (_sw_lp_hw + _sw_lp_sup + _sw_lp_sw) * _sw_qty * _sw_ns_mult
-            _sw_eu           = _sw_lp_total * (1 - discount_pct / 100) + _sw_ship * _sw_qty * _sw_ns_mult
-            _sw_bp           = _sw_eu * (1 - float(st.session_state.get("eu_margin_pct", 15.0)) / 100)
+            # Drive label for Scale — NVMe drives only (HDD shown in separate tile)
+            _sc_nvme_qty  = project.get("drives_per_node", 0) or _drive_qty
+            _sc_drive_lbl = (f"{_sc_nvme_qty} × {_drive_disp.group(1)} TB NVMe"
+                             if _drive_disp else f"{_sc_nvme_qty} × {_drive_raw}")
 
-            # SANnav licenses tile
-            _sw_sannav       = _sw_data.get("sannav_licenses", [])
-            _sw_sannav_tile  = ""
-            if _sw_sannav:
-                _sv_names = []
-                for _sv in _sw_sannav:
-                    _sv_yrs  = _sv.get("years", 0)
-                    _sv_desc = _sv.get("description", "")
-                    _sv_short = _sv_desc.replace("IBM SANnav ", "")
-                    _sv_yrs_s = f" ({_sv_yrs}Y)" if _sv_yrs else ""
-                    _sv_qty   = _sv.get("qty", 1) if "qty" in _sv else 1
-                    _sv_label = f"{_sv_qty}× {_sv_short}{_sv_yrs_s}" if _sv_qty > 1 else f"{_sv_short}{_sv_yrs_s}"
-                    _sv_names.append(_sv_label)
-                _sw_sannav_tile = _tile("SANnav Software",
-                                        _sv_names[0] if len(_sv_names) == 1 else f"{len(_sv_names)} licenses",
-                                        " · ".join(_sv_names) if len(_sv_names) > 1 else "")
+            # Model tile — show short name (ESS3500) + MTM
+            _sc_model_short = model_info.get("short", model_info.get("name", model_code))
+            _sc_model_name  = model_info.get("name", model_code)
 
-            # Optics tiles — separate LW and SW/cable
-            _sw_lw_qty      = _sw_data.get("lw_optics_qty", 0)
-            _sw_swc_qty     = _sw_data.get("sw_optics_qty", 0)
-            _sw_lw_tile     = ""
-            _sw_swc_tile    = ""
-            if _sw_lw_qty:
-                _sw_lw_tile  = _tile("LW Optics (SFP)",
-                                     f"{_sw_lw_qty} × LW SFP",
-                                     "long-wave · 10 km · single-mode")
-            if _sw_swc_qty:
-                _sw_swc_tile = _tile("SW Cables / SFP",
-                                     f"{_sw_swc_qty} × OM3 LC",
-                                     "short-wave · multimode · ≤10 m")
+            # HDD shelf tile
+            _hdd_tile = ""
+            if _sc_has_hdd and _sc_hdd_cnt:
+                _hdd_cnt_str  = f"{_sc_hdd_cnt} × {_sc_hdd_type.split(' ')[0]} HDD" if _sc_hdd_type else f"{_sc_hdd_cnt} × HDD"
+                _hdd_cap_str  = f"{_sc_hdd_raw_tib:.1f} TiB" if _sc_hdd_raw_tib else "—"
+                _hdd_cap_sub  = f"{_sc_hdd_raw_tb:.0f} TB raw · 4U102 shelf"
+                _hdd_tile     = _tile("HDD Shelf Capacity", _hdd_cap_str, _hdd_cap_sub)
 
-            # Qty prefix for tile labels
-            _qty_pfx = f"{_sw_qty} × " if _sw_qty > 1 else ""
-            # Brocade model — own tile
-            _sw_brocade_tile = ""
-            if _sw_brocade:
-                _sw_brocade_tile = _tile("OEM Platform",
-                                         _sw_brocade,
-                                         "IBM OEM — Brocade / Broadcom")
+            # Expert Labs tile
+            _labs_tile = ""
+            if _sc_labs_qty:
+                _labs_val  = f"{_sc_labs_qty} × Project Unit"
+                _labs_sub  = f"{_sc_labs_price:,.0f} {_curr} · Onsite" if _sc_labs_price else "Onsite"
+                _labs_tile = _tile("Expert Labs", _labs_val, _labs_sub)
 
             st.markdown(
                 '<div class="ibm-metric-row">'
-                + _tile("Switch Model",
-                        f"{_qty_pfx}{_sw_name}",
-                        f"{_sw_model}{_sw_exhaust_str} · {_sw_form}")
-                + _sw_brocade_tile
-                + _tile("Active / Max Ports",
-                        f"{_sw_active_ports} / {_sw_max_ports}",
-                        f"port speed: {_sw_speed} Gbps FC")
-                + _sw_lw_tile
-                + _sw_swc_tile
-                + _sw_sannav_tile
-                + _tile("Support", _sw_sup_name,
-                        f"{_sw_sup_yrs} yr{_sw_sup_fix_str}" if _sw_sup_yrs != "—" else "—")
-                + _tile("Switch BP Price", f"{_sw_bp:,.0f} {_sw_curr}",
-                        f"{_sw_qty * _sw_ns_mult} × switch" if _sw_qty * _sw_ns_mult > 1 else "")
-                + _tile("Switch EU Price", f"{_sw_eu:,.0f} {_sw_curr}",
-                        "= Requested MEP (switch only)" if not _has_fs else "switch total")
+                + _tile("Model",
+                        _sc_model_short,
+                        f"{_sc_data_nodes} data node(s) · {_sc_model_name} · {model_code}")
+                + _tile("NVMe Drives",
+                        _sc_drive_lbl,
+                        project.get("drive_type", "—"))
+                + _tile("Raw",
+                        f"{project.get('raw_tib',0):.1f} TiB",
+                        f"{project.get('raw_tb',0):.1f} TB")
+                + _tile("Usable",
+                        f"{project.get('usable_tib',0):.1f} TiB",
+                        f"{project.get('usable_tb',0):.1f} TB · {project.get('raid_type','Erasure Code')}")
+                + _hdd_tile
+                + _tile("Cache (data node)",
+                        f"{_sc_cache_gb} GB" if _sc_cache_gb else "—",
+                        _sc_cache_lbl or "DDR4")
+                + _tile("Protocol Node",
+                        _sc_util_str,
+                        _sc_util_detail)
+                + _tile("IB Adapters",
+                        f"{_sc_ib_n} × adapter" if _sc_ib_n else "—",
+                        _sc_ib_desc[:40] if _sc_ib_desc else "")
+                + _tile("Support", _sup_name,
+                        f"{_sup_years} yr{' ' + _sup_fix_str if _sup_fix_str else ''}" if _sup_years != "—" else "—")
+                + _labs_tile
+                + _tile("Max Read Bandwidth",
+                        f"{_sc_bw_r:.2f} GB/s" if _sc_bw_r else "—",
+                        f"{_sc_bw_r_gibs:.2f} GiB/s" if _sc_bw_r else "upload modeller file")
+                + _tile("Max Write Bandwidth",
+                        f"{_sc_bw_w:.2f} GB/s" if _sc_bw_w else "—",
+                        f"{_sc_bw_w_gibs:.2f} GiB/s" if _sc_bw_w else "")
+                + _tile("BP Price", f"{_bp:,.0f} {_curr}",
+                        f"{_num_sys} × system" if _num_sys > 1 else "")
+                + _tile("End User Price", f"{_eu:,.0f} {_curr}",
+                        "= Requested MEP")
                 + '</div>',
                 unsafe_allow_html=True,
             )
+        elif _has_fs:
+            # ── FlashSystem kafelki ───────────────────────────────────────────
+            _is_hybrid    = project.get("is_hybrid", False)
+            _drive_lbl    = (f"{_drive_qty} × {_drive_disp.group(1)} TB FCM"
+                             if _drive_disp else f"{_drive_qty} × {_drive_raw}")
+            _eff_tib      = project.get("effective_tib", 0.0)
+            _eff_tb       = project.get("effective_tb", 0.0)
+            _comp_pct     = project.get("compression_pct", 0.0)
+            _dedup_pct    = project.get("dedup_pct", 0.0)
+            _dr_savings   = min(_comp_pct + _dedup_pct, 99.0) / 100.0
+            _dr_ratio     = (1.0 / (1.0 - _dr_savings)) if _dr_savings > 0 else 1.0
+            _dr_str       = f"{_dr_ratio:.2f}:1"
+            _dr_detail    = f"Compr {_comp_pct:.0f}% · Dedup {_dedup_pct:.0f}%"
+
+            _hdd_cnt  = project.get("hdd_drives_count", 0)
+            _has_hdd  = _is_hybrid and _hdd_cnt > 0
+
+            # ── Row 1 — NVMe flash array ──────────────────────────────────────
+            # When hybrid: raw/usable show SSD-only figures; combined totals go to HDD section
+            _raw_sub  = f"{project.get('raw_tb', 0):.1f} TB"
+            _use_sub  = f"{project.get('usable_tb', 0):.1f} TB · {project.get('raid_type', 'DRAID6')}"
+
+            st.markdown(
+                '<div class="ibm-metric-row">'
+                + _tile("Model", model_info.get("short", model_code),
+                        model_info.get("name", model_code))
+                + _tile("FCM Drives" if _is_hybrid else "Drives", _drive_lbl, _drive_short)
+                + _tile("Raw",    f"{project.get('raw_tib', 0):.1f} TiB", _raw_sub)
+                + _tile("Usable", f"{project.get('usable_tib', 0):.1f} TiB", _use_sub)
+                + _tile("Effective", f"{_eff_tib:.1f} TiB" if _eff_tib else "—",
+                                     f"{_eff_tb:.1f} TB" if _eff_tb else "upload capacity file")
+                + _tile("Data Reduction", _dr_str if (_comp_pct or _dedup_pct) else "—",
+                        _dr_detail if (_comp_pct or _dedup_pct) else "")
+                + _tile("Cache", f"{project.get('cache_gb', 0)} GB" if project.get('cache_gb') else "—",
+                        f"per I/O group · {project.get('io_groups', 2)} I/O group{'s' if project.get('io_groups', 2) != 1 else ''}")
+                + _tile("Support", _sup_name,
+                        f"{_sup_years} yr{' ' + _sup_fix_str if _sup_fix_str else ''}" if _sup_years != "—" else "—")
+                + _tile("Workload IOPS &lt;1ms",
+                        f"{iops_sub1:,}" if iops_sub1 else "—",
+                        f"{lat_sub1:.3f} ms" if iops_sub1 else "upload perf file")
+                + _tile("Bandwidth &lt;1ms",
+                        f"{bw_sub1:,.0f} MiB/s" if bw_sub1 else "—",
+                        f"at {iops_sub1:,} IOPS" if bw_sub1 else "")
+                + _tile("BP Price", f"{_bp:,.0f} {_curr}",
+                        f"{_num_sys} × system" if _num_sys > 1 else "")
+                + _tile("End User Price", f"{_eu:,.0f} {_curr}",
+                        "= Requested MEP")
+                + '</div>',
+                unsafe_allow_html=True,
+            )
+
+            # ── Row 2 — HDD expansion shelf (hybrid only) ─────────────────────
+            if _has_hdd:
+                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+                section("Configuration at a Glance — HDD Expansion Shelf")
+                _hdd_dt      = project.get("hdd_drive_type", "")
+                _hdd_raw_tib = project.get("hdd_raw_tib",    0.0)
+                _hdd_raw_tb  = project.get("hdd_raw_tb",     0.0)
+                _hdd_use_tib = project.get("hdd_usable_tib", 0.0)
+                _hdd_use_tb  = project.get("hdd_usable_tb",  0.0)
+                _hdd_enc     = project.get("hdd_enclosure",  "")
+                _hdd_cap_m   = re.match(r"([\d.]+\s*TB)", _hdd_dt)
+                _hdd_drv_lbl = (f"{_hdd_cnt} × {_hdd_cap_m.group(1)} NL-SAS"
+                                if _hdd_cap_m and _hdd_cnt else f"{_hdd_cnt} × HDD")
+                # Combined SSD+HDD totals
+                _total_raw_tib = project.get("raw_tib",    0.0) + _hdd_raw_tib
+                _total_raw_tb  = project.get("raw_tb",     0.0) + _hdd_raw_tb
+                _total_use_tib = project.get("usable_tib", 0.0) + _hdd_use_tib
+                _total_use_tb  = project.get("usable_tb",  0.0) + _hdd_use_tb
+                st.markdown(
+                    '<div class="ibm-metric-row">'
+                    + _tile("Enclosure", _hdd_enc if _hdd_enc else "Expansion shelf",
+                            "NL-SAS HDD · attached to FlashSystem")
+                    + _tile("HDD Drives",  _hdd_drv_lbl,
+                            _hdd_dt[:40] if _hdd_dt else "NL-SAS")
+                    + _tile("HDD Raw",
+                            f"{_hdd_raw_tib:.1f} TiB",
+                            f"{_hdd_raw_tb:.1f} TB")
+                    + _tile("HDD Usable",
+                            f"{_hdd_use_tib:.1f} TiB" if _hdd_use_tib else "—",
+                            f"{_hdd_use_tb:.1f} TB · DRAID6")
+                    + _tile("Combined Raw (SSD+HDD)",
+                            f"{_total_raw_tib:.1f} TiB",
+                            f"{_total_raw_tb:.1f} TB")
+                    + _tile("Combined Usable (SSD+HDD)",
+                            f"{_total_use_tib:.1f} TiB",
+                            f"{_total_use_tb:.1f} TB")
+                    + '</div>',
+                    unsafe_allow_html=True,
+                )
+
         st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
-    # ── Data Profile + Settings — collapsed expanders under metrics ────────
-    _pd_col, _st_col = st.columns(2, gap="large")
-    with _pd_col:
-        with st.expander("📊  Data Profile (workload + storage)", expanded=False):
-            st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
-            d1, d2 = st.columns(2, gap="large")
-            with d1:
-                section("Hardware")
-                st.dataframe({"Parameter": [
-                    "Model","Product Name","Firmware","I/O Groups","Enclosures",
-                    "Drives","Drive Type","Drive Feature","Cache (GB)","FC Ports","Encryption","Cables",
-                ], "Value": [
-                    project.get("model_code","—"), model_info.get("name","—"),
-                    project.get("product_version","—"), project.get("io_groups","—"),
-                    project.get("enclosures","—"), project.get("drives_count","—"),
-                    project.get("drive_type","—"), project.get("drive_feature","—"),
-                    project.get("cache_gb","—"), project.get("fc_ports","—"),
-                    "Yes" if project.get("encryption") else "No", project.get("cable_qty","—"),
-                ]}, hide_index=True, use_container_width=True)
-
-                section("Capacity")
-                st.dataframe({"Parameter": [
-                    "Raw (TB)","Raw (TiB)","Usable (TB)","Usable (TiB)",
-                    "Effective (TB)","Effective (TiB)","Recommended Max (TiB)",
-                    "RAID Type","Rebuild Areas","Pool",
-                ], "Value": [
-                    f"{project.get('raw_tb',0):.2f}",     f"{project.get('raw_tib',0):.2f}",
-                    f"{project.get('usable_tb',0):.2f}",   f"{project.get('usable_tib',0):.2f}",
-                    f"{project.get('effective_tb',0):.2f}", f"{project.get('effective_tib',0):.2f}",
-                    f"{project.get('recommended_max_tib',0):.0f}",
-                    project.get("raid_type","—"), project.get("rebuild_areas","—"), project.get("pool_type","—"),
-                ]}, hide_index=True, use_container_width=True)
-
-            with d2:
-                section("Performance")
-                if project.get("perf_iops_total"):
-                    _pd_iops_sub1 = project.get("perf_iops_max_sub1ms", 0)
-                    _pd_lat_sub1  = project.get("perf_latency_at_max_sub1ms", 0.0)
-                    st.dataframe({"Parameter": [
-                        "★ Max IOPS below 1 ms latency",
-                        "  Latency at max sub-1ms IOPS",
-                        "Workload IOPS (configured)",
-                        "  Workload latency",
-                        "Read IOPS","Write IOPS","Read %",
-                        "Block Size (KiB)","Throughput (MiB/s)","Cache Hit %",
-                    ], "Value": [
-                        f"{_pd_iops_sub1:,}" if _pd_iops_sub1 else "—",
-                        f"{_pd_lat_sub1:.3f} ms" if _pd_lat_sub1 else "—",
-                        f"{project.get('perf_iops_total',0):,}",
-                        f"{project.get('perf_latency_ms',0):.3f} ms",
-                        f"{project.get('perf_iops_read',0):,}",
-                        f"{project.get('perf_iops_write',0):,}",
-                        f"{project.get('perf_read_pct',0):.0f}%",
-                        project.get("perf_transfer_size_kib","—"),
-                        f"{project.get('perf_throughput_mib',0):,.1f} MiB/s",
-                        f"{project.get('perf_cache_hit_pct',0):.1f}%",
-                    ]}, hide_index=True, use_container_width=True)
+        # ── SAN Configuration at a Glance (only when SAN switches are present) ─
+        if _has_san:
+            if _has_fs:
+                section("Configuration at a Glance — SAN")
+            # build one tile per unique switch model, grouped by model_code
+            # collect switches — deduplicate by model_code, sum qty
+            _san_grouped: dict[str, dict] = {}
+            for _sw in _san_switches:
+                _k = _sw["model_code"]
+                if _k not in _san_grouped:
+                    _san_grouped[_k] = dict(_sw)
                 else:
-                    st.markdown(notif("warn","No performance file uploaded."), unsafe_allow_html=True)
+                    _san_grouped[_k]["qty"] += _sw["qty"]
+                    # accumulate price
+                    for _pf in ("list_price_hw", "list_price_sw", "list_price_support",
+                                "list_price_total", "shipping"):
+                        _san_grouped[_k][_pf] = (
+                            _san_grouped[_k].get(_pf, 0.0) + _sw.get(_pf, 0.0)
+                        )
 
-                section("Pricing")
-                _pd_curr = project.get("currency","EUR")
-                st.dataframe({"Parameter": [
-                    "Currency","Price File","Config ID",
-                    f"List HW ({_pd_curr})", f"List Support ({_pd_curr})",
-                    f"List SW ({_pd_curr})", f"Shipping ({_pd_curr})",
-                ], "Value": [
-                    _pd_curr, project.get("price_file_date","—"), project.get("config_id","—"),
-                    f"{project.get('list_price_hw',0):,.2f}",
-                    f"{project.get('list_price_support',0):,.2f}",
-                    f"{project.get('list_price_sw',0):,.2f}",
-                    f"{project.get('shipping',0):,.2f}",
-                ]}, hide_index=True, use_container_width=True)
+            for _sw_data in _san_grouped.values():
+                _sw_qty          = _sw_data.get("qty", 1)
+                _sw_name         = _sw_data.get("switch_short", _sw_data.get("model_code", ""))
+                _sw_model        = _sw_data.get("model_code", "")
+                _sw_brocade      = _sw_data.get("brocade_model", "")
+                _sw_exhaust      = _sw_data.get("exhaust", "")
+                _sw_exhaust_str  = f" · {_sw_exhaust} exhaust" if _sw_exhaust else ""
+                _sw_form         = _sw_data.get("form_factor", "")
+                _sw_max_ports    = _sw_data.get("max_ports", 0)
+                _sw_active_ports = _sw_data.get("active_ports", 0)
+                _sw_speed        = _sw_data.get("port_speed_gbps", 0)
+                _sw_sup_info     = _sw_data.get("support_info") or {}
+                _sw_sup_name     = _sw_sup_info.get("name", "—")
+                _sw_sup_yrs      = _sw_sup_info.get("years", "—")
+                _sw_sup_fix      = _sw_sup_info.get("fix_time_hours", "")
+                _sw_sup_fix_str  = f" · {_sw_sup_fix}" if _sw_sup_fix else ""
+                _sw_lp_hw        = _sw_data.get("list_price_hw", 0.0)
+                _sw_lp_sup       = _sw_data.get("list_price_support", 0.0)
+                _sw_lp_sw        = _sw_data.get("list_price_sw", 0.0)
+                _sw_ship         = _sw_data.get("shipping", 0.0)
+                _sw_curr         = _sw_data.get("currency", _curr)
+                # For SAN-only: honour num_systems as additional multiplier so the
+                # price tiles update when the user edits "Systems" in Step 2.
+                # _sw_qty already reflects the qty from the parsed config (e.g. 2× SAN64B-7);
+                # num_systems acts as a further "how many of this config" multiplier.
+                _sw_ns_mult      = _num_sys if not _has_fs else 1
+                _sw_lp_total     = (_sw_lp_hw + _sw_lp_sup + _sw_lp_sw) * _sw_qty * _sw_ns_mult
+                _sw_eu           = _sw_lp_total * (1 - discount_pct / 100) + _sw_ship * _sw_qty * _sw_ns_mult
+                _sw_bp           = _sw_eu * (1 - float(st.session_state.get("eu_margin_pct", 15.0)) / 100)
 
-                section("Environment")
-                st.dataframe({"Parameter": [
-                    "Rack Units","Power Typical (kW)","Power Max (kW)","Cooling (BTU/h)"
-                ], "Value": [
-                    project.get("rack_units","—"),
-                    f"{project.get('power_kw_typical',0):.3f}",
-                    f"{project.get('power_kw_max',0):.3f}",
-                    f"{project.get('cooling_btu',0):,.0f}",
-                ]}, hide_index=True, use_container_width=True)
+                # SANnav licenses tile
+                _sw_sannav       = _sw_data.get("sannav_licenses", [])
+                _sw_sannav_tile  = ""
+                if _sw_sannav:
+                    _sv_names = []
+                    for _sv in _sw_sannav:
+                        _sv_yrs  = _sv.get("years", 0)
+                        _sv_desc = _sv.get("description", "")
+                        _sv_short = _sv_desc.replace("IBM SANnav ", "")
+                        _sv_yrs_s = f" ({_sv_yrs}Y)" if _sv_yrs else ""
+                        _sv_qty   = _sv.get("qty", 1) if "qty" in _sv else 1
+                        _sv_label = f"{_sv_qty}× {_sv_short}{_sv_yrs_s}" if _sv_qty > 1 else f"{_sv_short}{_sv_yrs_s}"
+                        _sv_names.append(_sv_label)
+                    _sw_sannav_tile = _tile("SANnav Software",
+                                            _sv_names[0] if len(_sv_names) == 1 else f"{len(_sv_names)} licenses",
+                                            " · ".join(_sv_names) if len(_sv_names) > 1 else "")
 
-    with _st_col:
-        with st.expander("⚙️  Settings & Overrides", expanded=False):
-            st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
-            s1c, s2c = st.columns(2, gap="large")
-            with s1c:
-                section("Document Settings")
-                st.markdown(notif("info","Language: <b>English</b> — Polish option coming soon."), unsafe_allow_html=True)
-                _st_img = model_info.get("image","N/A")
-                st.markdown(f"""
+                # Optics tiles — separate LW and SW/cable
+                _sw_lw_qty      = _sw_data.get("lw_optics_qty", 0)
+                _sw_swc_qty     = _sw_data.get("sw_optics_qty", 0)
+                _sw_lw_tile     = ""
+                _sw_swc_tile    = ""
+                if _sw_lw_qty:
+                    _sw_lw_tile  = _tile("LW Optics (SFP)",
+                                         f"{_sw_lw_qty} × LW SFP",
+                                         "long-wave · 10 km · single-mode")
+                if _sw_swc_qty:
+                    _sw_swc_tile = _tile("SW Cables / SFP",
+                                         f"{_sw_swc_qty} × OM3 LC",
+                                         "short-wave · multimode · ≤10 m")
+
+                # Qty prefix for tile labels
+                _qty_pfx = f"{_sw_qty} × " if _sw_qty > 1 else ""
+                # Brocade model — own tile
+                _sw_brocade_tile = ""
+                if _sw_brocade:
+                    _sw_brocade_tile = _tile("OEM Platform",
+                                             _sw_brocade,
+                                             "IBM OEM — Brocade / Broadcom")
+
+                st.markdown(
+                    '<div class="ibm-metric-row">'
+                    + _tile("Switch Model",
+                            f"{_qty_pfx}{_sw_name}",
+                            f"{_sw_model}{_sw_exhaust_str} · {_sw_form}")
+                    + _sw_brocade_tile
+                    + _tile("Active / Max Ports",
+                            f"{_sw_active_ports} / {_sw_max_ports}",
+                            f"port speed: {_sw_speed} Gbps FC")
+                    + _sw_lw_tile
+                    + _sw_swc_tile
+                    + _sw_sannav_tile
+                    + _tile("Support", _sw_sup_name,
+                            f"{_sw_sup_yrs} yr{_sw_sup_fix_str}" if _sw_sup_yrs != "—" else "—")
+                    + _tile("Switch BP Price", f"{_sw_bp:,.0f} {_sw_curr}",
+                            f"{_sw_qty * _sw_ns_mult} × switch" if _sw_qty * _sw_ns_mult > 1 else "")
+                    + _tile("Switch EU Price", f"{_sw_eu:,.0f} {_sw_curr}",
+                            "= Requested MEP (switch only)" if not _has_fs else "switch total")
+                    + '</div>',
+                    unsafe_allow_html=True,
+                )
+            st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        # ── Screen 2: composition (presets), optional StorM reports ──
+        from app.presets.wizard import render_summary, render_storm_attach
+        render_summary(project, notif, section)
+        _storm_project = render_storm_attach(project, notif, section)
+        if _storm_project is not None:
+            st.session_state["project_data"] = _storm_project
+            st.rerun()
+
+        # ── Data Profile + Settings — collapsed expanders under metrics ────────
+        _pd_col, _st_col = st.columns(2, gap="large")
+        with _pd_col:
+            with st.expander("📊  Data Profile (workload + storage)", expanded=False):
+                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+                d1, d2 = st.columns(2, gap="large")
+                with d1:
+                    section("Hardware")
+                    st.dataframe({"Parameter": [
+                        "Model","Product Name","Firmware","I/O Groups","Enclosures",
+                        "Drives","Drive Type","Drive Feature","Cache (GB)","FC Ports","Encryption","Cables",
+                    ], "Value": [
+                        project.get("model_code","—"), model_info.get("name","—"),
+                        project.get("product_version","—"), project.get("io_groups","—"),
+                        project.get("enclosures","—"), project.get("drives_count","—"),
+                        project.get("drive_type","—"), project.get("drive_feature","—"),
+                        project.get("cache_gb","—"), project.get("fc_ports","—"),
+                        "Yes" if project.get("encryption") else "No", project.get("cable_qty","—"),
+                    ]}, hide_index=True, use_container_width=True)
+
+                    section("Capacity")
+                    st.dataframe({"Parameter": [
+                        "Raw (TB)","Raw (TiB)","Usable (TB)","Usable (TiB)",
+                        "Effective (TB)","Effective (TiB)","Recommended Max (TiB)",
+                        "RAID Type","Rebuild Areas","Pool",
+                    ], "Value": [
+                        f"{project.get('raw_tb',0):.2f}",     f"{project.get('raw_tib',0):.2f}",
+                        f"{project.get('usable_tb',0):.2f}",   f"{project.get('usable_tib',0):.2f}",
+                        f"{project.get('effective_tb',0):.2f}", f"{project.get('effective_tib',0):.2f}",
+                        f"{project.get('recommended_max_tib',0):.0f}",
+                        project.get("raid_type","—"), project.get("rebuild_areas","—"), project.get("pool_type","—"),
+                    ]}, hide_index=True, use_container_width=True)
+
+                with d2:
+                    section("Performance")
+                    if project.get("perf_iops_total"):
+                        _pd_iops_sub1 = project.get("perf_iops_max_sub1ms", 0)
+                        _pd_lat_sub1  = project.get("perf_latency_at_max_sub1ms", 0.0)
+                        st.dataframe({"Parameter": [
+                            "★ Max IOPS below 1 ms latency",
+                            "  Latency at max sub-1ms IOPS",
+                            "Workload IOPS (configured)",
+                            "  Workload latency",
+                            "Read IOPS","Write IOPS","Read %",
+                            "Block Size (KiB)","Throughput (MiB/s)","Cache Hit %",
+                        ], "Value": [
+                            f"{_pd_iops_sub1:,}" if _pd_iops_sub1 else "—",
+                            f"{_pd_lat_sub1:.3f} ms" if _pd_lat_sub1 else "—",
+                            f"{project.get('perf_iops_total',0):,}",
+                            f"{project.get('perf_latency_ms',0):.3f} ms",
+                            f"{project.get('perf_iops_read',0):,}",
+                            f"{project.get('perf_iops_write',0):,}",
+                            f"{project.get('perf_read_pct',0):.0f}%",
+                            project.get("perf_transfer_size_kib","—"),
+                            f"{project.get('perf_throughput_mib',0):,.1f} MiB/s",
+                            f"{project.get('perf_cache_hit_pct',0):.1f}%",
+                        ]}, hide_index=True, use_container_width=True)
+                    else:
+                        st.markdown(notif("warn","No performance file uploaded."), unsafe_allow_html=True)
+
+                    section("Pricing")
+                    _pd_curr = project.get("currency","EUR")
+                    st.dataframe({"Parameter": [
+                        "Currency","Price File","Config ID",
+                        f"List HW ({_pd_curr})", f"List Support ({_pd_curr})",
+                        f"List SW ({_pd_curr})", f"Shipping ({_pd_curr})",
+                    ], "Value": [
+                        _pd_curr, project.get("price_file_date","—"), project.get("config_id","—"),
+                        f"{project.get('list_price_hw',0):,.2f}",
+                        f"{project.get('list_price_support',0):,.2f}",
+                        f"{project.get('list_price_sw',0):,.2f}",
+                        f"{project.get('shipping',0):,.2f}",
+                    ]}, hide_index=True, use_container_width=True)
+
+                    section("Environment")
+                    st.dataframe({"Parameter": [
+                        "Rack Units","Power Typical (kW)","Power Max (kW)","Cooling (BTU/h)"
+                    ], "Value": [
+                        project.get("rack_units","—"),
+                        f"{project.get('power_kw_typical',0):.3f}",
+                        f"{project.get('power_kw_max',0):.3f}",
+                        f"{project.get('cooling_btu',0):,.0f}",
+                    ]}, hide_index=True, use_container_width=True)
+
+        with _st_col:
+            with st.expander("⚙️  Settings & Overrides", expanded=False):
+                st.markdown("<div style='height:4px'></div>", unsafe_allow_html=True)
+                s1c, s2c = st.columns(2, gap="large")
+                with s1c:
+                    section("Document Settings")
+                    st.markdown(notif("info","Language: <b>English</b> — Polish option coming soon."), unsafe_allow_html=True)
+                    _st_img = model_info.get("image","N/A")
+                    st.markdown(f"""
 | Asset | Path |
 |---|---|
 | IBM Logo | `app/assets/logos/IBM_logo.svg` |
 | Product image | `app/assets/images/{_st_img}` |
 """)
 
-                section("Manual Data Override")
-                st.markdown(
-                    '<div style="font-size:12px;color:var(--gray-70);margin-bottom:8px">'
-                    'Correct values parsed from files if needed (cache, FC ports, IOPS).</div>',
-                    unsafe_allow_html=True,
-                )
-                _ov1, _ov2 = st.columns(2)
-                with _ov1:
-                    _cache_ov = st.number_input(
-                        "Cache (GB) override",
-                        min_value=0, max_value=4096,
-                        value=int(project.get("cache_gb", 0)),
-                        step=64, key="ov_cache",
+                    section("Manual Data Override")
+                    st.markdown(
+                        '<div style="font-size:12px;color:var(--gray-70);margin-bottom:8px">'
+                        'Correct values parsed from files if needed (cache, FC ports, IOPS).</div>',
+                        unsafe_allow_html=True,
                     )
-                    _fc_ov = st.number_input(
-                        "FC Ports override",
-                        min_value=0, max_value=64,
-                        value=int(project.get("fc_ports", 0)),
-                        step=2, key="ov_fc",
-                    )
-                with _ov2:
-                    _iops_ov = st.number_input(
-                        "IOPS override",
-                        min_value=0, max_value=10_000_000,
-                        value=int(project.get("perf_iops_total", 0)),
-                        step=10_000, key="ov_iops",
-                    )
-                    _enc_ov = st.checkbox(
-                        "Encryption enabled",
-                        value=bool(project.get("encryption", True)),
-                        key="ov_enc",
-                    )
-                if st.button("Apply Overrides →", type="primary", key="btn_apply_ov"):
-                    project["cache_gb"]        = _cache_ov
-                    project["fc_ports"]        = _fc_ov
-                    project["perf_iops_total"] = _iops_ov
-                    project["encryption"]      = _enc_ov
-                    st.session_state["project_data"] = project
-                    st.markdown(notif("ok", "Overrides applied. Re-generate documents to use new values."),
-                                unsafe_allow_html=True)
+                    _ov1, _ov2 = st.columns(2)
+                    with _ov1:
+                        _cache_ov = st.number_input(
+                            "Cache (GB) override",
+                            min_value=0, max_value=4096,
+                            value=int(project.get("cache_gb", 0)),
+                            step=64, key="ov_cache",
+                        )
+                        _fc_ov = st.number_input(
+                            "FC Ports override",
+                            min_value=0, max_value=64,
+                            value=int(project.get("fc_ports", 0)),
+                            step=2, key="ov_fc",
+                        )
+                    with _ov2:
+                        _iops_ov = st.number_input(
+                            "IOPS override",
+                            min_value=0, max_value=10_000_000,
+                            value=int(project.get("perf_iops_total", 0)),
+                            step=10_000, key="ov_iops",
+                        )
+                        _enc_ov = st.checkbox(
+                            "Encryption enabled",
+                            value=bool(project.get("encryption", True)),
+                            key="ov_enc",
+                        )
+                    if st.button("Apply Overrides →", type="primary", key="btn_apply_ov"):
+                        project["cache_gb"]        = _cache_ov
+                        project["fc_ports"]        = _fc_ov
+                        project["perf_iops_total"] = _iops_ov
+                        project["encryption"]      = _enc_ov
+                        st.session_state["project_data"] = project
+                        st.markdown(notif("ok", "Overrides applied. Re-generate documents to use new values."),
+                                    unsafe_allow_html=True)
 
-            with s2c:
-                section("Debug — Raw JSON")
-                with st.expander("Show parsed project data"):
-                    safe = {k: v for k, v in project.items()
-                            if isinstance(v, (str,int,float,bool,list,dict,type(None)))}
-                    st.json(safe)
+                with s2c:
+                    section("Debug — Raw JSON")
+                    with st.expander("Show parsed project data"):
+                        safe = {k: v for k, v in project.items()
+                                if isinstance(v, (str,int,float,bool,list,dict,type(None)))}
+                        st.json(safe)
 
-                section("Extreme Discount Warning")
-                if discount_pct >= 75:
-                    st.markdown(notif("warn",
-                        f"<b>{discount_pct:.1f}%</b> discount is an extreme deviation "
-                        f"({discount_pct - 60:.1f} pp above baseline). "
-                        "Ensure full business justification is documented in Special Bid tab."),
-                        unsafe_allow_html=True)
-                else:
-                    st.markdown(notif("ok", "Discount within acceptable range (< 75%)."),
-                                unsafe_allow_html=True)
+                    section("Extreme Discount Warning")
+                    if discount_pct >= 75:
+                        st.markdown(notif("warn",
+                            f"<b>{discount_pct:.1f}%</b> discount is an extreme deviation "
+                            f"({discount_pct - 60:.1f} pp above baseline). "
+                            "Ensure full business justification is documented in Special Bid tab."),
+                            unsafe_allow_html=True)
+                    else:
+                        st.markdown(notif("ok", "Discount within acceptable range (< 75%)."),
+                                    unsafe_allow_html=True)
 
-    st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
+        _nb1, _nb2, _nb3 = st.columns([1, 2, 1])
+        with _nb1:
+            if st.button("← Back", key="wiz_back_2", width="stretch"):
+                st.session_state["wiz_step"]    = 1
+                st.session_state["wiz_restore"] = bool(project.get("_preset"))
+                st.session_state["wiz_scroll"]  = True
+                st.rerun()
+        with _nb3:
+            if st.button("Next → Generate documents", type="primary", key="wiz_next_2",
+                         width="stretch"):
+                st.session_state["wiz_step"]   = 3
+                st.session_state["wiz_scroll"] = True
+                st.rerun()
+        st.stop()
 
     # ── Custom tab bar (Streamlit buttons inside .ibm-tabbar wrapper) ────
     _TABS_MAIN = [
@@ -3676,7 +3901,7 @@ a.pl-card:hover { color: inherit !important; }
                 ("Model",              f"{model_info.get('name', project.get('model_name', '—'))} ({project.get('model_code','—')})"),
                 ("Processor",          project.get("processor_desc", "Power11")),
                 ("Activated cores",    f"{_pw_cores_rfp}"),
-                ("Memory",             f"{_pw_mem_tb_rfp:.1f} TB DDR5 {project.get('memory_freq_mhz',4000)} MHz"),
+                ("Memory",             f"{_pw_mem_tb_rfp:.0f} TB DDR5 {project.get('memory_freq_mhz',4000)} MHz"),
                 ("NVMe storage",       f"{project.get('nvme_count',0)} × {project.get('nvme_desc','NVMe U.2')}"),
                 ("FC connectivity",    f"{project.get('fc_ports',0)} × 32 Gb FC"),
                 ("RoCE connectivity",  f"{project.get('roce_adapters',0)} × {project.get('roce_speed_gbps',25)} GbE RoCE"),
@@ -3747,7 +3972,7 @@ a.pl-card:hover { color: inherit !important; }
         _iops_sub1 = project.get("perf_iops_max_sub1ms", 0)
 
         _due_str  = f"Bid submission due: {due_date}." if due_date else "Bid submission date TBD."
-        _deal_str = f" Workload scenario: {_deal_label}." if _deal_label and _deal_label != "— wybierz —" else ""
+        _deal_str = f" Workload scenario: {_deal_label}." if _deal_label and _deal_label != "— select —" else ""
 
         _is_scale_bid = (st.session_state.get("product_line") == "scale")
         _is_power_bid = (st.session_state.get("product_line") == "power")
@@ -3767,7 +3992,7 @@ a.pl-card:hover { color: inherit !important; }
                 f"Net-new IBM Power11 server deployment opportunity for "
                 f"{client_name or '[Client]'} — delivery of {_mname} with "
                 f"{_pw_cores_bid} activated processor cores, "
-                f"{_pw_mem_tb_bid:.1f} TB DDR5 memory{_sap_str_bid}, "
+                f"{_pw_mem_tb_bid:.0f} TB DDR5 memory{_sap_str_bid}, "
                 f"{_pw_fc_bid} × 32 Gb FC ports{_labs_str_bid}. "
                 f"Support: {_sup_name}.{_deal_str} "
                 f"Currently in the RFP response stage. {_due_str}"
@@ -4041,7 +4266,7 @@ a.pl-card:hover { color: inherit !important; }
                 key="sel_distributor",
             )
 
-            # Auto-sync: jeśli Step 2 ma wybranego represetanta, użyj go jako default
+            # Auto-sync: if Step 2 has a rep selected, use it as the default
             _step2_rep = st.session_state.get("seller_name", "")
             _bid_rep_cur = st.session_state["bid_sales_rep"]
             if (loaded and _step2_rep and _step2_rep != IBM_SALES_REPS[0]

@@ -97,7 +97,7 @@ _TRANS: dict[str, dict[str, str]] = {
         "body": (
             "This proposal {client_str}recommends the {model_name} IBM Power11 server. "
             "The system is equipped with {cores} activated processor cores ({processor_desc}), "
-            "{memory_tb:.1f} TB DDR5 memory, {nvme_count} NVMe drives, "
+            "{memory_tb:.0f} TB DDR5 memory, {nvme_count} NVMe drives, "
             "and {fc_ports} × 32 Gb Fibre Channel ports. "
             "All hardware is covered by {support_name} for {support_years} years."
         ),
@@ -220,7 +220,7 @@ _TRANS: dict[str, dict[str, str]] = {
         "body": (
             "Niniejsza propozycja {client_str}rekomenduje serwer IBM Power11 {model_name}. "
             "System wyposażony jest w {cores} aktywowanych rdzeni procesorów ({processor_desc}), "
-            "{memory_tb:.1f} TB pamięci DDR5, {nvme_count} napędów NVMe, "
+            "{memory_tb:.0f} TB pamięci DDR5, {nvme_count} napędów NVMe, "
             "oraz {fc_ports} portów Fibre Channel 32 Gb. "
             "Całość sprzętu objęta jest pakietem {support_name} przez {support_years} lat."
         ),
@@ -526,7 +526,7 @@ def _add_config_table(doc, project, model_info, T):
     mem_type = project.get("memory_type", "DDR5")
     mem_freq = project.get("memory_freq_mhz", 4000)
     mem_mirr = project.get("memory_mirroring", False)
-    mem_str  = (f"{mem_tb:.1f} TB  /  {mem_gb:,} GB  ({mem_type} {mem_freq} MHz)"
+    mem_str  = (f"{mem_tb:.0f} TB  /  {mem_gb:,} GB  ({mem_type} {mem_freq} MHz)"
                 if mem_tb else f"{mem_gb:,} GB ({mem_type} {mem_freq} MHz)")
     mem_mirr_str = "Active Memory Mirroring enabled" if mem_mirr else "Standard"
 

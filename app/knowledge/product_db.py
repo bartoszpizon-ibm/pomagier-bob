@@ -20,14 +20,45 @@ SUPPORT_CODES: dict[str, dict] = {
         "fix_time_hours": "24h on-site committed fix",
         "description": "24×7 support with 24-hour on-site committed hardware fix-time SLA.",
     },
+    # ALK3 — e-config: "3 year IBM Storage Expert Care Advanced" (verified on FS5600 CSV, 5132-A03)
     "ALK3": {
-        "name": "Expert Care Basic 3 Year",
-        "level": "Basic",
+        "name": "Expert Care Advanced 3 Year",
+        "level": "Advanced",
         "years": 3,
-        "coverage": "9×5",
-        "fix_time": False,
-        "fix_time_hours": None,
-        "description": "9×5 business-hours support, no hardware fix-time SLA.",
+        "coverage": "24×7",
+        "fix_time": True,
+        "fix_time_hours": "Next Business Day",
+        "description": "24×7 around-the-clock support with hardware fix-time SLA.",
+    },
+    # ALL3 — "3 year IBM Storage Expert Care Premium" (FS5600, 5132-P03)
+    "ALL3": {
+        "name": "Expert Care Premium 3 Year",
+        "level": "Premium",
+        "years": 3,
+        "coverage": "24×7",
+        "fix_time": True,
+        "fix_time_hours": "4 hours on-site",
+        "description": "24×7 support with 4h on-site fix-time SLA and dedicated Technical Account Manager.",
+    },
+    # ALLX — "3 year, IBM Storage Expert Care Premium, 24hr Committed Fix" (FS5600, 5132-PF3)
+    "ALLX": {
+        "name": "Expert Care Premium 3 Year (24h Committed Fix)",
+        "level": "Premium",
+        "years": 3,
+        "coverage": "24×7",
+        "fix_time": True,
+        "fix_time_hours": "24h on-site committed fix",
+        "description": "24×7 premium support with 24-hour on-site committed hardware fix-time SLA.",
+    },
+    # ALDN — "5 year, IBM Storage Expert Care Premium, 24hr Committed Fix" (FS5600, 5132-PF5)
+    "ALDN": {
+        "name": "Expert Care Premium 5 Year (24h Committed Fix)",
+        "level": "Premium",
+        "years": 5,
+        "coverage": "24×7",
+        "fix_time": True,
+        "fix_time_hours": "24h on-site committed fix",
+        "description": "24×7 premium support with 24-hour on-site committed hardware fix-time SLA.",
     },
     "ALK5": {
         "name": "Expert Care Advanced 5 Year",
@@ -186,6 +217,7 @@ FEATURE_LABELS: dict[str, str] = {
     # FS5600 / FS5200 / FS7600 family
     "ADSJ": "6.6 TB FlashCore Module 5 (NVMe)",
     "ADSL": "26.4 TB FlashCore Module 5 (NVMe)",
+    "ADSK": "13.2 TB FlashCore Module 5 (NVMe)",
     "ADSC": "38.4 TB FlashCore Module 5 (NVMe)",
     # FS9600 / FS9500 family (higher-density FCM5)
     "ADSM": "52.8 TB FlashCore Module 5 (NVMe)",
@@ -216,6 +248,10 @@ FEATURE_LABELS: dict[str, str] = {
     "ALB7": "16 Gb FC Adapter Pair (4-port)",
     "ALBG": "16 Gb FC Adapter Pair (4-port) — FS5045/FS5015",
     "ALBC": "25 Gb iSCSI/NVMe-oF Adapter (4-port)",
+    "ALB6": "25/10 GbE Adapter Pair (4-port)",
+    "ALBQ": "SAS Enclosure Attach Card Pair",
+    "ACJ5": "25GbE SW SFP28 Transceiver",
+    "ACJC": "10GbE SFP+ RJ45 Transceiver",
     "ACSR": "5 m OM3 Fiber Cable (LC)",
     "ACSS": "25 m OM3 Fiber Cable (LC)",
     "ACUB": "1.5 m 12 Gb SAS Cable (mSAS HD)",
@@ -228,9 +264,13 @@ FEATURE_LABELS: dict[str, str] = {
     # ── Cache upgrades ────────────────────────────────────────────────────────
     "ALGA": "32 GB Cache Upgrade",
     "ALGB": "64 GB Cache Upgrade",
+    "ALGE": "256 GB Cache Upgrade (FS5600)",
     # ── Support ──────────────────────────────────────────────────────────────
     "ALH0": "Expert Care Indicator",
-    "ALK3": "Expert Care Basic 3 Year",
+    "ALK3": "Expert Care Advanced 3 Year",
+    "ALL3": "Expert Care Premium 3 Year",
+    "ALLX": "Expert Care Premium 3 Year (24hr Committed Fix)",
+    "ALDN": "Expert Care Premium 5 Year (24hr Committed Fix)",
     "ALK5": "Expert Care Advanced 5 Year",
     "ALKH": "Expert Care Advanced 3 Year",
     "ALKJ": "Expert Care Advanced 5 Year",
@@ -238,6 +278,8 @@ FEATURE_LABELS: dict[str, str] = {
     "ALKG": "Expert Care Premium 5 Year",
     # ── Misc ─────────────────────────────────────────────────────────────────
     "AKCH": "Standard S&H Indicator",
+    "AKNC": "Premium S&H Indicator",
+    "B0PF": "SP HDR/MR STR 5Y (Media Retention feature)",
     "9730": "Power Cord — PDU Connection",
     "AHZE": "Hybrid Flash Indicator",
     "AHZD": "All Flash Solution Indicator",

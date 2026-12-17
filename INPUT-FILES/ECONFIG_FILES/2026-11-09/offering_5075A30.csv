@@ -1,0 +1,176 @@
+Offering Id;Type;Feature;Description;Customer Setup;Country;Price Type;Price Description;Zero Priced;Priced Indicator;Currency;Price Value;Start Date;End Date;Last Updated
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;EXP;Premium Shipping and Handling;No;Yes;EUR;630.00;11 Feb 2026;31 Dec 9999;11 Feb 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;GAA;TMS 1 annual analysis Yearly SLC=ST1;No;Yes;EUR;982.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;GBA;TMS 2 annual analyses Yearly SLC=ST2;No;Yes;EUR;1,807.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;GEA;TMS 1 annual analysis & update Yearly SLC=ST5;No;Yes;EUR;2,029.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;GFA;TMS 2 annual analyses & updates Yearly SLC=ST6;No;Yes;EUR;3,129.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;GPA;"1 Analysis and Remote Code Load per Year; STC";No;Yes;EUR;2,226.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;GQA;"2 Analysis and Remote Code Load per Year; STD";No;Yes;EUR;4,085.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;PHA;"MSS - Media Support Services, Media Retention; Yearly; SLC=SH1";No;Yes;EUR;1,579.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;PUR;Purchase;No;Yes;EUR;307,030.38;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Offering;-;IBM Storage FlashSystem 7600;CSU;LV;SHP;Standard Shipping and Handling;No;Yes;EUR;519.00;11 Feb 2026;31 Dec 9999;11 Feb 2026
+5075A30;Feature;0021;JEMT orders only;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;4650;Rack Indicator None;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;4651;Rack Indicator Rack 1;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;4652;Rack Indicator Rack 2;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;4653;Rack Indicator Rack 3;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;4654;Rack Indicator Rack 4;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;4655;Rack Indicator Rack 5;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;4656;Rack Indicator Rack 6;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;5555;Bulk Order Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;8S2021;EHA Cluster 5075-A30;IBI;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;8S2023;4Q26 4-port 64Gb FC pair;CSU;LV;PUR;Purchase;No;Yes;EUR;54,222.07;06 Oct 2026;31 Dec 9999;24 Oct 2026
+5075A30;Feature;8S2025;Non-China origin 5075-A30;IBI;LV;-;-;No;Yes;-;-;-;-;-
+5075A30;Feature;8S2047;FCM5 MES Approval;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;21 Jul 2026;31 Dec 9999;21 Jul 2026
+5075A30;Feature;8S2048;MT 5075-A30 Hyperscaler-cfg;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;8S2058;T7 NVMe / RoCE Host Mode;IBI;LV;PUR;Purchase;No;Yes;EUR;0.00;06 Oct 2026;31 Dec 9999;06 Oct 2026
+5075A30;Feature;9726;Power Cord - China;CSU;LV;PUR;Purchase;No;Yes;EUR;40.84;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;9730;Power Cord - PDU Connection;CSU;LV;PUR;Purchase;No;Yes;EUR;40.84;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACEA;Encryption USB Flash Drives (Four Pack);CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ACEG;Encryption activated;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ACHV;32 Gb FC LW SFP Transceivers (Pair);CSU;LV;PUR;Purchase;No;Yes;EUR;2,189.93;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACJ5;25GbE SW SFP28 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;1,313.39;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACJ6;10GbE SW SFP+ transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;146.25;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACJ9;100GbE QSFP28 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;2,481.48;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACJB;40GbE QSFP28 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;2,335.23;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACJC;10GbE SFP+ RJ45 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;1,176.64;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACSQ;1m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;56.98;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACSR;5m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;92.12;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACSS;10m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;97.82;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ACST;25m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;133.90;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADSJ;6.6 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;11,533.71;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADSK;13.2 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;23,612.54;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADSL;26.4 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;45,022.79;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADSM;52.8 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;83,785.37;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADTH;1.92TB NVMe Flash Drive;CSU;LV;PUR;Purchase;No;Yes;EUR;7,466.29;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADTJ;3.84TB NVMe Flash Drive;CSU;LV;PUR;Purchase;No;Yes;EUR;13,891.74;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADTK;7.68TB NVMe Flash Drive;CSU;LV;PUR;Purchase;No;Yes;EUR;26,552.71;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ADZ1;Non-China origin;CSU;LV;PUR;Purchase;No;Yes;EUR;1,837.91;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;AHBL;32Gb FC Adapter pair (4 port);CSU;LV;PUR;Purchase;No;Yes;EUR;13,555.56;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;AHBM;25/10 GbE Adapter pair (4 port);CSU;LV;PUR;Purchase;No;Yes;EUR;4,816.71;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;AHBN;100/40 GbE Adapter pair (2 port);CSU;LV;PUR;Purchase;No;Yes;EUR;11,823.36;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;AHBP;64Gb FC Adapter Pair (4 port);CSU;LV;PUR;Purchase;No;Yes;EUR;27,111.11;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;AHP6;Power Cord - PDU Connection (C20);CSU;LV;PUR;Purchase;No;Yes;EUR;40.84;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;AHY1;Storage as a Service Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;AHY2;On-site Code load Premium Expert Care;CSU;LV;PUR;Purchase;No;Yes;EUR;9,039.89;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;AJGH;Red Hat OpenShift Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;AKCH;Standard S&H Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;AKCJ;Standard S&H N/C - Exception;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;AKNC;Premium S&H Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;AKND;Call Home Manual Telemetry;CSU;LV;-;-;No;No;-;-;-;-;-
+5075A30;Feature;AL0Q;Cyber Recovery Guarantee;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALC9;Expert Care Advanced 4 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCA;Expert Care Advanced 6 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCB;Expert Care Advanced 8 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCC;Expert Care Advanced 12 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCD;Expert Care Advanced 24 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCE;Expert Care Advanced 48 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCF;Expert Care Advanced 72 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCJ;Expert Care Advanced 4 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCK;Expert Care Advanced 6 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCL;Expert Care Advanced 8 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCM;Expert Care Advanced 12 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCN;Expert Care Advanced 24 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCP;Expert Care Advanced 48 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCQ;Expert Care Advanced 72 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCR;Expert Care Advanced 4 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCS;Expert Care Advanced 6 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCT;Expert Care Advanced 8 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCU;Expert Care Advanced 12 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCV;Expert Care Advanced 24 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCW;Expert Care Advanced 48 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALCX;Expert Care Advanced 72 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALD9;Expert Care Premium 4 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDA;Expert Care Premium 6 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDB;Expert Care Premium 8 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDC;Expert Care Premium 12 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDD;Expert Care Premium 24 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDE;Expert Care Premium 48 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDF;Expert Care Premium 72 hour Committed Fix 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDJ;Expert Care Premium 4 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDK;Expert Care Premium 6 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDL;Expert Care Premium 8 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDM;Expert Care Premium 12 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDN;Expert Care Premium 24 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDP;Expert Care Premium 48 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDQ;Expert Care Premium 72 hour Committed Fix 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDR;Expert Care Premium 4 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDS;Expert Care Premium 6 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDT;Expert Care Premium 8 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDU;Expert Care Premium 12 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDV;Expert Care Premium 24 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDW;Expert Care Premium 48 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALDX;Expert Care Premium 72 hour Committed Fix 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALGG;768 GB cache upgrade;CSU;LV;PUR;Purchase;No;Yes;EUR;79,900.28;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5075A30;Feature;ALH0;Expert Care Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALH4;Storage Utility Offering Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALJ1;Expert Care Basic 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALJ2;Expert Care Basic 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALJ3;Expert Care Basic 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALJ4;Expert Care Basic 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALJ5;Expert Care Basic 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALJ6;Expert Care Basic 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALK1;Expert Care Advanced 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALK2;Expert Care Advanced 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALK3;Expert Care Advanced 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALK4;Expert Care Advanced 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALK5;Expert Care Advanced 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALK6;Expert Care Advanced 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALK9;Expert Care Advanced 4 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKA;Expert Care Advanced 6 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKB;Expert Care Advanced 8 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKC;Expert Care Advanced 12 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKD;Expert Care Advanced 24 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKE;Expert Care Advanced 48 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKF;Expert Care Advanced 72 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKJ;Expert Care Advanced 4 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKK;Expert Care Advanced 6 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKL;Expert Care Advanced 8 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKM;Expert Care Advanced 12 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKN;Expert Care Advanced 24 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKP;Expert Care Advanced 48 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKQ;Expert Care Advanced 72 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKT;Expert Care Advanced 4 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKU;Expert Care Advanced 6 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKV;Expert Care Advanced 8 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKW;Expert Care Advanced 12 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKX;Expert Care Advanced 24 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKY;Expert Care Advanced 48 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALKZ;Expert Care Advanced 72 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALL1;Expert Care Premium 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALL2;Expert Care Premium 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALL3;Expert Care Premium 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALL4;Expert Care Premium 4 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALL5;Expert Care Premium 5 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALL6;Expert Care Premium 6 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALL9;Expert Care Premium 4 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLA;Expert Care Premium 6 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLB;Expert Care Premium 8 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLC;Expert Care Premium 12 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLD;Expert Care Premium 24 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLE;Expert Care Premium 48 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLF;Expert Care Premium 72 hour Committed Fix 1 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLJ;Expert Care Premium 4 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLK;Expert Care Premium 6 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLL;Expert Care Premium 8 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLM;Expert Care Premium 12 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLN;Expert Care Premium 24 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLP;Expert Care Premium 48 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLQ;Expert Care Premium 72 hour Committed Fix 2 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLT;Expert Care Premium 4 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLU;Expert Care Premium 6 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLV;Expert Care Premium 8 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLW;Expert Care Premium 12 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLX;Expert Care Premium 24 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLY;Expert Care Premium 48 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ALLZ;Expert Care Premium 72 hour Committed Fix 3 Year;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;AQQQ;Expert Care Term update;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;B0N1;SP Basic Selection for Storage 3 years;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;B0NQ;SP Hard Drive/Media Retention - Storage 3 years;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;B0PF;SP Hard Drive/Media Retention - Storage 5 years;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;B0PK;SP Basic Selection for Storage 5 years;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;B0Q4;SP Hard Drive/Media Retention - Storage 4 years;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;B0SK;SP Machine Setup Support for Storage;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ECCJ;Variable Length, Yellow Cat5e Cable;IBI;LV;PUR;Purchase;No;Yes;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5075A30;Feature;EFD0;Route to Power Manufacturing Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5075A30;Feature;ELG0;IBM Power Private Cloud Rack for DB2;IBI;LV;PUR;Purchase;No;Yes;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026

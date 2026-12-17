@@ -1,0 +1,27 @@
+WDROZENIE NA STREAMLIT COMMUNITY CLOUD (bez gita i terminala)
+
+Streamlit Cloud nie przyjmuje ZIP-a - czyta pliki z GitHuba. Wystarczy wgrac ten folder
+przez przegladarke.
+
+1. github.com -> New repository -> nazwa np. pomagier-bob -> PRIVATE -> Create.
+   (Jesli repo juz istnieje: otworz je i przejdz do punktu 2.)
+2. W repo: Add file -> Upload files -> przeciagnij ZAWARTOSC folderu pomagier-bob
+   (app, .streamlit, INPUT-FILES, app.py, requirements.txt, users.xlsx, .docx, .gitignore)
+   -> Commit changes.
+   Uwaga: przegladarka nie zawsze pokazuje pliki zaczynajace sie od kropki
+   (.streamlit, .gitignore) - przeciagaj caly folder, nie klikaj "wybierz pliki".
+3. share.streamlit.io -> Create app (albo Reboot app, jesli aplikacja juz jest)
+   Repository: <twoje>/pomagier-bob   Branch: main   Main file path: app.py
+4. Advanced settings -> Python 3.12 (lub 3.13) -> Secrets, wklej:
+
+   ACE_SECRET = "<losowy ciag, np. wynik: openssl rand -hex 32>"
+
+   [ACE_USERS]
+   "jan.kowalski@pl.ibm.com" = "pbkdf2$240000$...hash..."
+
+   Hashe hasel generujesz poleceniem (w folderze z kodem projektu):
+   python -m app.auth jan.kowalski@pl.ibm.com
+
+5. Deploy. Po starcie powinien byc ekran logowania.
+
+Bez sekcji [ACE_USERS] aplikacja startuje BEZ logowania - nie pomin punktu 4.

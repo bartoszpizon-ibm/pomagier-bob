@@ -205,6 +205,7 @@ _TRANS: dict[str, dict[str, str]] = {
         "env_ff_val":           "1U NVMe Control Enclosure",
         "sw_code":              "Product Code",
         "sw_desc":              "Description",
+        "sw_none":              "IBM Storage Intelligence Control not included in this configuration",
         "multi_system_note":    "This document covers a configuration of {n} × {model}. Performance and capacity specifications below refer to a single system.",
         "price_info":           "List prices from IBM e-config · Price file: {pf} · Approx. discount applied: {d}% · Offer valid until: {vu}",
         "price_cat":            "Category",
@@ -382,6 +383,7 @@ _TRANS: dict[str, dict[str, str]] = {
         "env_ff_val":           "1U obudowa sterowania NVMe",
         "sw_code":              "Kod produktu",
         "sw_desc":              "Opis",
+        "sw_none":              "IBM Storage Intelligence Control nie jest częścią tej konfiguracji",
         "multi_system_note":    "Niniejszy dokument obejmuje konfigurację {n} × {model}. Parametry wydajnościowe i pojemnościowe poniżej dotyczą pojedynczego systemu.",
         "price_info":           "Ceny katalogowe z IBM e-config · Plik cen: {pf} · Szacowany rabat: {d}% · Oferta ważna do: {vu}",
         "price_cat":            "Kategoria",
@@ -1152,7 +1154,10 @@ def _add_software_table(doc, project, T):
             seen.add(code)
 
     if not sw_rows:
-        sw_rows = [("5608-PC2", "IBM Storage Intelligence Control (included)")]
+        if (project.get("_preset_selection") or {}).get("sic", True) is False:
+            sw_rows = [("—", T["sw_none"])]
+        else:
+            sw_rows = [("5608-PC2", "IBM Storage Intelligence Control (included)")]
 
     rows = [(code, desc) for code, desc in sw_rows]
     _make_two_col_table(doc, rows, header=(T["sw_code"], T["sw_desc"]))

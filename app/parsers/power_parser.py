@@ -207,7 +207,7 @@ def parse_power_project(csv_source) -> dict[str, Any]:
         "features": [],
     }
 
-    section = None  # "hardware" | "software" | "totals"
+    section = None  # "hardware" | "software" | "services" | "totals"
     _sw_codes: list[str] = []   # software product codes seen
     _support_feature_code: str = ""
 
@@ -243,28 +243,36 @@ def parse_power_project(csv_source) -> dict[str, Any]:
         if m and not result["model_name"]:
             result["model_name"] = m.group(1).strip()
 
-        # OS detection
-        if "Primary OS - Linux" in first or "Primary OS : Linux" in first:
+        # OS detection — check both first cell and description cell
+        _all_cols = " ".join(raw)
+        if "Primary OS - Linux" in _all_cols or "Primary OS : Linux" in _all_cols:
             result["os_primary"] = "Linux"
             result["os_linux"] = True
-        if "AIX Partition" in first or "AIX" in first and "Secondary" in first:
+        if "AIX Partition Specify" in _all_cols:
             result["os_secondary"] = "AIX"
             result["os_aix"] = True
 
-        # ── section markers ────────────────────────────────────────────────
+        # ── section markers — only on ECMPWR banner lines (contain ***) ───
+        # This prevents false triggers on "Hardware Price File" meta lines.
+        _is_banner = "***" in first
         _fu = first.upper()
-        if "HARDWARE" in _fu and not section:
-            section = "hardware"
-            continue
-        if "SOFTWARE" in _fu and section == "hardware":
-            section = "software"
-            continue
-        if "GRAND TOTALS" in _fu:
-            section = "totals"
-            continue
-        if "SERVICES" in _fu and section == "hardware":
-            section = "services"
-            continue
+        if _is_banner:
+            if "HARDWARE" in _fu:
+                section = "hardware"
+                continue
+            if "SOFTWARE" in _fu:
+                section = "software"
+                continue
+            if "GRAND TOTALS" in _fu:
+                section = "totals"
+                continue
+            if "SERVICES" in _fu:
+                section = "services"
+                continue
+            # Stop parsing product rows when we hit SYSTEM SUMMARY / OVERALL ORDER
+            if "SYSTEM SUMMARY" in _fu or "OVERALL ORDER" in _fu:
+                section = "done"
+                continue
 
         # ── grand totals ────────────────────────────────────────────────────
         if section == "totals":
@@ -311,8 +319,16 @@ def parse_power_project(csv_source) -> dict[str, Any]:
             # ── Expert Labs (6911-301) ─────────────────────────────────────
             if product == "6911-301":
                 result["expert_labs"] = True
-                result["expert_labs_price"] = price
-                result["expert_labs_qty"]   = qty or 1
+                # Price is N/C on the parent row; actual cost is on sub-code SVOP
+                if price > 0:
+                    result["expert_labs_price"] = price
+                result["expert_labs_qty"] = qty or 1
+                continue
+
+            # ── Expert Labs sub-feature SVOP carries the actual price ──────
+            if product == "SVOP":
+                if price > 0:
+                    result["expert_labs_price"] = price
                 continue
 
             # ── 4-char feature codes ────────────────────────────────────────
@@ -371,8 +387,8 @@ def parse_power_project(csv_source) -> dict[str, Any]:
                 if product == "EHKV":
                     result["sap_hana"] = True
 
-                # PowerVM
-                if product in ("EPVT", "EPVW", "ELCV"):
+                # PowerVM (Linux indicator)
+                if product in ("EPVT", "EPVW", "ELCV", "ELEN"):
                     result["powervm"] = True
 
             # ── Software product codes (5-char + dashes) ───────────────────
@@ -390,7 +406,9 @@ def parse_power_project(csv_source) -> dict[str, Any]:
                     result["hmc_virtual"] = True
 
     # ── Post-parse derivations ─────────────────────────────────────────────
-    result["memory_tb"] = round(result["memory_gb"] / 1000, 2)
+    # IBM markets DDIMM capacity using binary (1 TiB = 1024 GiB) convention;
+    # round to nearest integer TB so "16384 GB" displays as "16 TB" not "16.4 TB".
+    result["memory_tb"] = round(result["memory_gb"] / 1024)
 
     # If physical_cores known but activated not set — assume all activated
     if result["physical_cores"] and not result["total_cores_activated"]:

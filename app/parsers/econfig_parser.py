@@ -365,7 +365,9 @@ def _parse_econfig_csv(source) -> dict[str, Any]:
                 result["features"].append(feature)
 
                 # Support feature codes — ALK*, ALC*, ALL* (e.g. ALCN = Advanced 24hr, ALL5 = Premium 5Y)
-                if product.startswith("ALK") or product.startswith("ALC") or product.startswith("ALL"):
+                # ALDN = Premium 5Y 24hr Committed Fix (FS5600) — does not match the prefixes above
+                if (product.startswith("ALK") or product.startswith("ALC")
+                        or product.startswith("ALL") or product == "ALDN"):
                     result["support_codes"].append(product)
 
                 # FC adapter → count ports
@@ -409,6 +411,7 @@ def _parse_econfig_csv(source) -> dict[str, Any]:
                 # Drive type & count — NVMe FCM drives, SAS Flash Drives, and C300 capacity bundles
                 # e.g. "6.6 TB FlashCore Module 5" / "15.36TB 12 Gb SAS 2.5 Inch Flash Drive"
                 # C300 capacity features: ADU1 = 422 TB Base (8x 52.8TB FCM5), ADUA = 211 TB Incr (4x 52.8TB FCM5)
+                #   ADU2 = 1.47 PB Base (14x 105.6TB FCM5), ADUB = 211 TB Incr (2x 105.6TB FCM5)
                 if product == "ADU1":
                     result["drive_type"] = "52.8 TB FlashCore Module 5"
                     result["drive_feature"] = "ADU1"
@@ -417,6 +420,14 @@ def _parse_econfig_csv(source) -> dict[str, Any]:
                     if not result.get("drive_type"):
                         result["drive_type"] = "52.8 TB FlashCore Module 5"
                     result["drives_count"] = result.get("drives_count", 0) + (4 * qty)
+                elif product == "ADU2":
+                    result["drive_type"] = "105.6 TB FlashCore Module 5"
+                    result["drive_feature"] = "ADU2"
+                    result["drives_count"] = result.get("drives_count", 0) + (14 * qty)
+                elif product == "ADUB":
+                    if not result.get("drive_type"):
+                        result["drive_type"] = "105.6 TB FlashCore Module 5"
+                    result["drives_count"] = result.get("drives_count", 0) + (2 * qty)
                 else:
                     _dm = re.search(
                         r"([\d.]+\s*TB\s+Flash\w+\s+Module\s+\d+|[\d.]+\s*TB[\w\s.]*?Flash\s+Drive)",
@@ -488,7 +499,11 @@ def _parse_econfig_csv(source) -> dict[str, Any]:
                 _5y = "5 Year" in desc or "5 year" in desc
                 _3y = "3 Year" in desc or "3 year" in desc
                 _1y = "1 Year" in desc or "1 year" in desc
-                if "Premium" in desc and _5y:
+                if "Premium" in desc and "Committed Fix" in desc and _5y:
+                    result["support_info"] = SUPPORT_CODES["ALDN"]
+                elif "Premium" in desc and "Committed Fix" in desc and _3y:
+                    result["support_info"] = SUPPORT_CODES["ALLX"]
+                elif "Premium" in desc and _5y:
                     result["support_info"] = SUPPORT_CODES["ALKG"]
                 elif "Premium" in desc and _3y:
                     result["support_info"] = SUPPORT_CODES["ALKF"]
@@ -500,8 +515,14 @@ def _parse_econfig_csv(source) -> dict[str, Any]:
                     result["support_info"] = SUPPORT_CODES["ALKH"]
                 elif ("Advanced" in desc or _has_24hr) and _1y:
                     result["support_info"] = SUPPORT_CODES["ALKC"]
+                elif "Basic" in desc and _3y:
+                    result["support_info"] = SUPPORT_CODES["ALKE"]
+                elif "Basic" in desc and _1y:
+                    result["support_info"] = SUPPORT_CODES["ALKB"]
                 elif "Basic" in desc and _5y:
-                    result["support_info"] = SUPPORT_CODES["ALK3"]
+                    # No dedicated Basic 5Y entry — closest verified Basic profile (9×5, no fix-time)
+                    result["support_info"] = {**SUPPORT_CODES["ALKE"],
+                                              "name": "Expert Care Basic 5 Year", "years": 5}
                 elif "Expert Care" in desc or "Storage Expert" in desc:
                     # generic fallback — at least mark as Advanced 5Y
                     result["support_info"] = SUPPORT_CODES["ALCN"]

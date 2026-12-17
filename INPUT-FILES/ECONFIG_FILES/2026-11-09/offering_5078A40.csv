@@ -1,0 +1,169 @@
+Offering Id;Type;Feature;Description;Customer Setup;Country;Price Type;Price Description;Zero Priced;Priced Indicator;Currency;Price Value;Start Date;End Date;Last Updated
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;EXP;Premium Shipping and Handling;No;Yes;EUR;900.00;11 Feb 2026;31 Dec 9999;11 Feb 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;GAA;TMS 1 annual analysis Yearly SLC=ST1;No;Yes;EUR;982.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;GBA;TMS 2 annual analyses Yearly SLC=ST2;No;Yes;EUR;1,807.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;GEA;TMS 1 annual analysis & update Yearly SLC=ST5;No;Yes;EUR;2,029.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;GFA;TMS 2 annual analyses & updates Yearly SLC=ST6;No;Yes;EUR;3,129.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;GPA;"1 Analysis and Remote Code Load per Year; STC";No;Yes;EUR;2,226.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;GQA;"2 Analysis and Remote Code Load per Year; STD";No;Yes;EUR;4,085.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;PHA;"MSS - Media Support Services, Media Retention; Yearly; SLC=SH1";No;Yes;EUR;2,530.00;10 Feb 2026;31 Dec 2026;18 Aug 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;PUR;Purchase;No;Yes;EUR;1,283,417.83;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Offering;-;IBM Storage FlashSystem 9600;IBI;LV;SHP;Standard Shipping and Handling;No;Yes;EUR;741.00;11 Feb 2026;31 Dec 9999;11 Feb 2026
+5078A40;Feature;0021;JEMT orders only;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;4650;Rack Indicator None;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;4651;Rack Indicator Rack 1;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;4652;Rack Indicator Rack 2;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;4653;Rack Indicator Rack 3;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;4654;Rack Indicator Rack 4;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;4655;Rack Indicator Rack 5;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;4656;Rack Indicator Rack 6;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;5555;Bulk Order Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;8S2022;EHA Cluster 5078-A40;IBI;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;8S2023;4Q26 4-port 64Gb FC pair;IBI;LV;PUR;Purchase;No;Yes;EUR;54,222.07;06 Oct 2026;31 Dec 9999;24 Oct 2026
+5078A40;Feature;8S2026;Non-China origin 5078-A40;IBI;LV;-;-;No;Yes;-;-;-;-;-
+5078A40;Feature;8S2047;FCM5 MES Approval;IBI;LV;PUR;Purchase;No;Yes;EUR;0.00;21 Jul 2026;31 Dec 9999;21 Jul 2026
+5078A40;Feature;8S2058;T7 NVMe / RoCE Host Mode;IBI;LV;PUR;Purchase;No;Yes;EUR;0.00;06 Oct 2026;31 Dec 9999;06 Oct 2026
+5078A40;Feature;9726;Power Cord - China;CSU;LV;PUR;Purchase;No;Yes;EUR;16.14;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;9730;Power Cord - PDU Connection;CSU;LV;PUR;Purchase;No;Yes;EUR;83.57;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACEA;Encryption USB Flash Drives (Four Pack);CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ACEG;Encryption activated;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ACHV;32 Gb FC LW SFP Transceivers (Pair);CSU;LV;PUR;Purchase;No;Yes;EUR;2,335.23;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACJ5;25GbE SW SFP28 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;1,313.39;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACJ6;10GbE SW SFP+ transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;146.25;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACJ9;100GbE QSFP28 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;2,627.73;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACJB;40GbE QSFP28 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;2,627.73;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACJC;10GbE SFP+ RJ45 transceivers;CSU;LV;PUR;Purchase;No;Yes;EUR;1,176.64;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACSQ;1m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;56.98;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACSR;5m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;113.96;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACSS;10m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;97.82;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ACST;25m OM3 Fiber Cable (LC);CSU;LV;PUR;Purchase;No;Yes;EUR;133.90;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADSJ;6.6 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;11,533.71;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADSK;13.2 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;23,612.54;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADSL;26.4 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;45,022.79;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADSM;52.8 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;83,785.37;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADSN;105.6 TB FlashCore Module 5;CSU;LV;PUR;Purchase;No;Yes;EUR;350,677.11;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADTH;1.92TB NVMe Flash Drive;CSU;LV;PUR;Purchase;No;Yes;EUR;7,466.29;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADTJ;3.84TB NVMe Flash Drive;CSU;LV;PUR;Purchase;No;Yes;EUR;13,891.74;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADTK;7.68TB NVMe Flash Drive;CSU;LV;PUR;Purchase;No;Yes;EUR;26,552.71;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ADZ1;Non-China origin;CSU;LV;PUR;Purchase;No;Yes;EUR;1,837.91;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;AHBL;32Gb FC Adapter pair (4 port);CSU;LV;PUR;Purchase;No;Yes;EUR;13,555.56;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;AHBM;25/10 GbE Adapter pair (4 port);CSU;LV;PUR;Purchase;No;Yes;EUR;4,816.71;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;AHBN;100/40 GbE Adapter pair (2 port);CSU;LV;PUR;Purchase;No;Yes;EUR;11,823.36;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;AHBP;64Gb FC Adapter Pair (4 port);CSU;LV;PUR;Purchase;No;Yes;EUR;27,111.11;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;AHP6;Power Cord - PDU Connection (C20);CSU;LV;PUR;Purchase;No;Yes;EUR;83.57;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;AHY1;Storage as a Service Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;AHY2;On-site Code load Premium Expert Care;CSU;LV;PUR;Purchase;No;Yes;EUR;11,732.19;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;AJGH;Red Hat OpenShift Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;AKCH;Standard S&H Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;AKCJ;Standard S&H N/C - Exception;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;AKNC;Premium S&H Indicator;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;AKND;Call Home Manual Telemetry;CSU;LV;-;-;No;No;-;-;-;-;-
+5078A40;Feature;AL0Q;Cyber Recovery Guarantee;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALC9;4 year, IBM Storage Expert Care Advanced, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCA;4 year, IBM Storage Expert Care Advanced, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCB;4 year, IBM Storage Expert Care Advanced, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCC;4 year, IBM Storage Expert Care Advanced, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCD;4 year, IBM Storage Expert Care Advanced, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCE;4 year, IBM Storage Expert Care Advanced, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCF;4 year, IBM Storage Expert Care Advanced, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCJ;5 year, IBM Storage Expert Care Advanced, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCK;5 year, IBM Storage Expert Care Advanced, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCL;5 year, IBM Storage Expert Care Advanced, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCM;5 year, IBM Storage Expert Care Advanced, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCN;5 year, IBM Storage Expert Care Advanced, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCP;5 year, IBM Storage Expert Care Advanced, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCQ;5 year, IBM Storage Expert Care Advanced, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCR;6 year, IBM Storage Expert Care Advanced, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCS;6 year, IBM Storage Expert Care Advanced, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCT;6 year, IBM Storage Expert Care Advanced, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCU;6 year, IBM Storage Expert Care Advanced, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCV;6 year, IBM Storage Expert Care Advanced, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCW;6 year, IBM Storage Expert Care Advanced, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALCX;6 year, IBM Storage Expert Care Advanced, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALD9;4 year, IBM Storage Expert Care Premium, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDA;4 year, IBM Storage Expert Care Premium, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDB;4 year, IBM Storage Expert Care Premium, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDC;4 year, IBM Storage Expert Care Premium, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDD;4 year, IBM Storage Expert Care Premium, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDE;4 year, IBM Storage Expert Care Premium, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDF;4 year, IBM Storage Expert Care Premium, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDJ;5 year, IBM Storage Expert Care Premium, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDK;5 year, IBM Storage Expert Care Premium, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDL;5 year, IBM Storage Expert Care Premium, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDM;5 year, IBM Storage Expert Care Premium, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDN;5 year, IBM Storage Expert Care Premium, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDP;5 year, IBM Storage Expert Care Premium, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDQ;5 year, IBM Storage Expert Care Premium, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDR;6 year, IBM Storage Expert Care Premium, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDS;6 year, IBM Storage Expert Care Premium, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDT;6 year, IBM Storage Expert Care Premium, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDU;6 year, IBM Storage Expert Care Premium, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDV;6 year, IBM Storage Expert Care Premium, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDW;6 year, IBM Storage Expert Care Premium, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALDX;6 year, IBM Storage Expert Care Premium, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALGH;1.5 TB cache upgrade;CSU;LV;PUR;Purchase;No;Yes;EUR;293,118.70;01 Oct 2026;31 Dec 9999;01 Oct 2026
+5078A40;Feature;ALH0;Expert Care Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALH4;Storage Utility Offering Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALK1;1 year IBM Storage Expert Care Advanced;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALK2;2 year IBM Storage Expert Care Advanced;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALK3;3 year IBM Storage Expert Care Advanced;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALK4;4 year IBM Storage Expert Care Advanced;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALK5;5 year IBM Storage Expert Care Advanced;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALK6;6 year IBM Storage Expert Care Advanced;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALK9;1 year, IBM Storage Expert Care Advanced, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKA;1 year, IBM Storage Expert Care Advanced, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKB;1 year, IBM Storage Expert Care Advanced, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKC;1 year, IBM Storage Expert Care Advanced, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKD;1 year, IBM Storage Expert Care Advanced, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKE;1 year, IBM Storage Expert Care Advanced, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKF;1 year, IBM Storage Expert Care Advanced, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKJ;2 year, IBM Storage Expert Care Advanced, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKK;2 year, IBM Storage Expert Care Advanced, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKL;2 year, IBM Storage Expert Care Advanced, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKM;2 year, IBM Storage Expert Care Advanced, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKN;2 year, IBM Storage Expert Care Advanced, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKP;2 year, IBM Storage Expert Care Advanced, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKQ;2 year, IBM Storage Expert Care Advanced, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKT;3 year, IBM Storage Expert Care Advanced, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKU;3 year, IBM Storage Expert Care Advanced, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKV;3 year, IBM Storage Expert Care Advanced, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKW;3 year, IBM Storage Expert Care Advanced, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKX;3 year, IBM Storage Expert Care Advanced, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKY;3 year, IBM Storage Expert Care Advanced, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALKZ;3 year, IBM Storage Expert Care Advanced, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALL1;1 year IBM Storage Expert Care premium;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALL2;2 year IBM Storage Expert Care premium;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALL3;3 year IBM Storage Expert Care premium;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALL4;4 year IBM Storage Expert Care premium;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALL5;5 year IBM Storage Expert Care premium;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALL6;6 year IBM Storage Expert Care premium;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALL9;1 year, IBM Storage Expert Care Premium, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLA;1 year, IBM Storage Expert Care Premium, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLB;1 year, IBM Storage Expert Care Premium, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLC;1 year, IBM Storage Expert Care Premium, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLD;1 year, IBM Storage Expert Care Premium, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLE;1 year, IBM Storage Expert Care Premium, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLF;1 year, IBM Storage Expert Care Premium, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLJ;2 year, IBM Storage Expert Care Premium, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLK;2 year, IBM Storage Expert Care Premium, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLL;2 year, IBM Storage Expert Care Premium, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLM;2 year, IBM Storage Expert Care Premium, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLN;2 year, IBM Storage Expert Care Premium, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLP;2 year, IBM Storage Expert Care Premium, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLQ;2 year, IBM Storage Expert Care Premium, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLT;3 year, IBM Storage Expert Care Premium, 4hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLU;3 year, IBM Storage Expert Care Premium, 6hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLV;3 year, IBM Storage Expert Care Premium, 8hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLW;3 year, IBM Storage Expert Care Premium, 12hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLX;3 year, IBM Storage Expert Care Premium, 24hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLY;3 year, IBM Storage Expert Care Premium, 48hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;ALLZ;3 year, IBM Storage Expert Care Premium, 72hr Committed Fix;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;APVS;Power VS Indicator;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;AQQQ;Expert Care Term update;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;B0NQ;SP Hard Drive/Media Retention - Storage 3 years;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;B0PF;SP Hard Drive/Media Retention - Storage 5 years;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;B0Q4;SP Hard Drive/Media Retention - Storage 4 years;CSU;LV;PUR;Purchase;No;Yes;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;B0SK;SP Machine Setup Support for Storage;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;EFD0;Route to Power Manufacturing Indicator;CSU;LV;PUR;Purchase;No;No;EUR;0.00;01 May 2026;31 Dec 9999;01 May 2026
+5078A40;Feature;PVSE;Power Virtual Server Private Cloud Expansion Indicator;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
+5078A40;Feature;PVSP;Power Virtual Server Private Cloud Indicator;IBI;LV;PUR;Purchase;No;No;EUR;0.00;23 Jun 2026;31 Dec 9999;23 Jun 2026
